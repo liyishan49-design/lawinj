@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LawinJ · 连接不上服务器</title>
+<style>
+  :root{--seal:#a3231f;--ink:#1f2933;--ink2:#52606d;--ink3:#7b8794;--paper:#f4f1ea;--card:#fffdf9;--line:#e5e0d6;}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--paper);color:var(--ink);
+       display:flex;align-items:center;justify-content:center}
+  .card{width:min(580px,92vw);background:var(--card);border:1px solid var(--line);border-radius:12px;
+        padding:38px 40px 32px;box-shadow:0 12px 40px rgba(31,41,51,.08)}
+  .seal{width:56px;height:56px;border-radius:50%;background:var(--seal);color:#fff;display:flex;
+        align-items:center;justify-content:center;font-size:26px;font-weight:700;font-family:serif;margin-bottom:20px}
+  h1{font-size:20px;margin:0 0 10px;letter-spacing:.5px}
+  p{color:var(--ink2);font-size:14px;line-height:1.75;margin:0 0 6px}
+  .reason{margin:18px 0 22px;padding:12px 14px;border-left:3px solid var(--seal);background:#faf6f0;
+          color:var(--ink2);font-size:13px;border-radius:0 6px 6px 0;word-break:break-all}
+  .mono{font-family:Consolas,Menlo,monospace;font-size:13px;color:var(--ink)}
+  .row{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14px;padding:9px 18px;border-radius:8px;border:1px solid var(--line);
+         background:#fff;color:var(--ink);cursor:pointer}
+  button.primary{background:var(--seal);border-color:var(--seal);color:#fff}
+  button:hover{filter:brightness(.96)}
+  .hint{margin-top:20px;font-size:12.5px;color:var(--ink3);line-height:1.7}
+  .status{font-size:13px;color:var(--ink3);margin-top:14px;min-height:20px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="seal">律</div>
+    <h1>连接不上 LawinJ 服务器</h1>
+    <p>客户端打不开业务页面，通常是下面三种情况之一：</p>
+    <p>① 服务器那台电脑没开机，或者服务没启动；<br>
+       ② 这台电脑和服务器不在同一个网络里；<br>
+       ③ 服务器地址填错了。</p>
+
+    <div class="reason">
+      当前服务器地址：<span class="mono">{{SERVER}}</span><br>
+      失败原因：<span id="reason">{{REASON}}</span>
+    </div>
+
+    <div class="row">
+      <button class="primary" id="btnRetry">重试连接</button>
+      <button id="btnConfig">打开配置文件</button>
+      <button id="btnQuit">退出客户端</button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="hint">
+      找管理员确认：服务器上「服务」里 MySQL / 后端 / 网页 是否都是「正在运行」；
+      以及这台电脑能否用浏览器打开服务器地址。
+    </div>
+  </div>
+
+<script>
+  function post(cmd) {
+    try {
+      if (window.chrome && window.chrome.webview) {
+        window.chrome.webview.postMessage(JSON.stringify({ cmd: cmd }));
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  document.getElementById('btnRetry').addEventListener('click', function () {
+    document.getElementById('status').textContent = '正在重新连接…';
+    if (!post('retry')) document.getElementById('status').textContent = '请在客户端托盘菜单里选「重新连接服务器」。';
+  });
+  document.getElementById('btnConfig').addEventListener('click', function () {
+    if (!post('config')) document.getElementById('status').textContent = '配置文件：%APPDATA%\\LawDesk\\client.ini';
+  });
+  document.getElementById('btnQuit').addEventListener('click', function () {
+    if (!post('quit')) window.close();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# SQL apply order for a fresh 律衡 database.
+# kind is "bootstrap" (destructive or seed; never re-run once recorded)
+# or "migrate" (idempotent; run once, then recorded).
+# An existing database with no migration history is baselined (marked applied, not executed)
+# unless deploy is started with --apply-pending, which still baselines bootstrap files
+# and executes unrecorded migrate files.
+# Lines: <kind> <path-relative-to-repo-root>
+bootstrap ruoyi/sql/ry_20261117.sql
+bootstrap ruoyi/sql/quartz.sql
+bootstrap tools/sql/lv_business_tables.sql
+migrate tools/sql/lv_law_column_width.sql
+bootstrap tools/sql/lv_law_data.sql
+bootstrap tools/sql/lv_init_users.sql
+bootstrap tools/sql/lv_init_users_viewer.sql
+bootstrap tools/sql/lv_menus.sql
+bootstrap tools/sql/lv_menus_roles.sql
+migrate tools/sql/lv_menus_patch.sql
+migrate tools/sql/lv_menus_patch2.sql
+migrate tools/sql/lv_menus_patch3.sql
+migrate tools/sql/lv_menus_patch4.sql
+migrate tools/sql/lv_menus_patch5.sql
+migrate tools/sql/lv_menus_patch6.sql
+migrate tools/sql/lv_menus_patch7.sql
+migrate tools/sql/lv_menus_patch8.sql
+migrate tools/sql/lv_menus_patch9.sql
+migrate tools/sql/lv_menus_order.sql
+migrate tools/sql/lv_org_finance.sql
+migrate tools/sql/lv_presence.sql
+migrate tools/sql/lv_approval.sql
+migrate tools/sql/lv_delegate.sql
+bootstrap tools/sql/lv_seal_use.sql
+migrate tools/sql/lv_client.sql
+migrate tools/sql/lv_license.sql
+migrate tools/sql/lv_license_menu.sql
+migrate tools/sql/lv_soft_delete_docno_org.sql
+migrate tools/sql/lv_menus_patch10.sql
+migrate tools/sql/lv_menus_patch11.sql
+migrate tools/sql/lv_case_ledger.sql
+migrate tools/sql/lv_deadline_assignee.sql

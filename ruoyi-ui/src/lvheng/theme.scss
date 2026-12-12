@@ -1,0 +1,1384 @@
+/* ══════════════════════════════════════════════════════════════
+   律衡 · LawDesk — 主题层
+   设计基调：冷白纸面 / 墨色文字 / 朱印红点缀，克制、专业、耐看
+   色板取自原版「律衡-法务工作台」assets/css/app.css 的 :root
+   本文件负责：① 色板与字体变量 ② Element UI 观感覆写 ③ 布局壳
+   （深色侧栏 + 浅色内容区）④ 通用卡片/按钮工具类
+   ══════════════════════════════════════════════════════════════ */
+
+$lv-seal: #a3231f;
+$lv-seal-dark: #861a17;
+$lv-rail: #1b222b;
+$lv-rail-2: #151b23;
+
+:root {
+  /* 纸面与底 */
+  --lv-paper: #e8eaed;
+  --lv-surface: #fcfcfb;
+  --lv-surface-2: #f3f4f3;
+  --lv-surface-3: #e8eae9;
+
+  /* 墨色文字灰阶 */
+  --lv-ink: #18222e;
+  --lv-ink-2: #3b4755;
+  --lv-ink-3: #68737f;
+  --lv-ink-4: #97a0aa;
+
+  /* 描边 */
+  --lv-line: #d7dbe0;
+  --lv-line-2: #e6e8eb;
+  --lv-line-3: #c0c6cd;
+
+  /* 印章红 */
+  --lv-seal: #{$lv-seal};
+  --lv-seal-dark: #{$lv-seal-dark};
+  --lv-seal-soft: #fdf3f2;
+  --lv-seal-line: rgba(163, 35, 31, .18);
+
+  /* 风险/状态色 */
+  --lv-high: #b42318;
+  --lv-high-bg: #fef3f2;
+  --lv-mid: #b54708;
+  --lv-mid-bg: #fffaeb;
+  --lv-low: #475467;
+  --lv-low-bg: #f8fafc;
+  --lv-pass: #067647;
+  --lv-pass-bg: #ecfdf3;
+  --lv-blue: #1e40af;
+  --lv-blue-soft: #eff4ff;
+
+  /* 圆角与阴影 */
+  --lv-r-sm: 8px;
+  --lv-r-md: 12px;
+  --lv-r-lg: 16px;
+  --lv-shadow-xs: 0 1px 2px rgba(16, 24, 40, .04);
+  --lv-shadow-sm: 0 1px 3px rgba(16, 24, 40, .06), 0 1px 2px rgba(16, 24, 40, .04);
+  --lv-shadow-md: 0 6px 20px rgba(16, 24, 40, .07);
+;
+;
+  --lv-on-dark: #eef1f5;
+
+  /* 字体 */
+  --lv-sans: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --lv-serif: "Songti SC", "STSong", "SimSun", "Noto Serif SC", Georgia, serif;
+  --lv-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+/* ══════════ 基础排版 ══════════ */
+
+#app {
+  font-family: var(--lv-sans);
+  color: var(--lv-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.app-main {
+  background-color: var(--lv-paper);
+  background-image:
+    radial-gradient(900px 320px at 10% -10%, rgba(163, 35, 31, .05), transparent 60%),
+    radial-gradient(900px 320px at 94% -14%, rgba(22, 32, 46, .06), transparent 62%);
+  background-attachment: fixed;
+}
+
+/* 页面外层：所有律衡页面共用 */
+.lv-page {
+  padding: 20px 22px 28px;
+  box-sizing: border-box;
+}
+
+.lv-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.lv-page-title {
+  font-family: var(--lv-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--lv-ink);
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.lv-page-title em {
+  font-family: var(--lv-sans);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  color: var(--lv-ink-4);
+}
+
+.lv-page-sub {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--lv-ink-3);
+  line-height: 1.7;
+}
+
+/* ══════════ 卡片（.panel 的 Element 版） ══════════ */
+
+.lv-panel {
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-line);
+  border-radius: var(--lv-r-lg);
+  box-shadow: var(--lv-shadow-xs);
+  overflow: hidden;
+}
+
+.lv-panel + .lv-panel {
+  margin-top: 16px;
+}
+
+.lv-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--lv-line-2);
+  background: linear-gradient(180deg, var(--lv-surface), var(--lv-surface-2));
+}
+
+.lv-panel-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lv-panel-title h3 {
+  margin: 0;
+  font-family: var(--lv-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lv-ink);
+  letter-spacing: .02em;
+}
+
+.lv-panel-title .count {
+  font-size: 11.5px;
+  color: var(--lv-ink-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.lv-panel-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lv-panel-body {
+  padding: 18px 20px 20px;
+}
+
+.lv-panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--lv-line-2);
+  background: var(--lv-surface-2);
+}
+
+/* 覆盖 Element 卡片观感，让 RuoYi 原生页面也统一 */
+.el-card {
+  border: 1px solid var(--lv-line);
+  border-radius: var(--lv-r-md);
+  box-shadow: var(--lv-shadow-xs) !important;
+
+  .el-card__header {
+    border-bottom: 1px solid var(--lv-line-2);
+    padding: 13px 18px;
+  }
+}
+
+/* ══════════ 按钮 / 输入 ══════════ */
+
+.el-button--primary {
+  background-image: linear-gradient(180deg, #b22a24, var(--lv-seal));
+  border-color: var(--lv-seal);
+  box-shadow: 0 4px 12px rgba(163, 35, 31, .18), inset 0 1px 0 rgba(255, 255, 255, .14);
+  font-weight: 500;
+
+  &:hover,
+  &:focus {
+    background-image: linear-gradient(180deg, #a3231f, var(--lv-seal-dark));
+    border-color: var(--lv-seal-dark);
+    box-shadow: 0 6px 16px rgba(163, 35, 31, .24);
+  }
+
+  &.is-disabled {
+    box-shadow: none;
+  }
+}
+
+.el-button--text {
+  color: var(--lv-seal);
+}
+
+.el-button--text:hover,
+.el-button--text:focus {
+  color: var(--lv-seal-dark);
+}
+
+.lv-link-btn {
+  border: 0;
+  background: transparent;
+  color: var(--lv-ink-3);
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background .16s, color .16s;
+
+  &:hover {
+    background: var(--lv-surface-3);
+    color: var(--lv-seal);
+  }
+}
+
+.el-input__inner:focus,
+.el-textarea__inner:focus,
+.el-select .el-input.is-focus .el-input__inner {
+  border-color: var(--lv-seal);
+}
+
+.el-tabs__item {
+  color: var(--lv-ink-3);
+  font-size: 13px;
+
+  &:hover {
+    color: var(--lv-seal);
+  }
+
+  &.is-active {
+    color: var(--lv-seal);
+    font-weight: 600;
+  }
+}
+
+.el-tabs__active-bar {
+  background-color: var(--lv-seal);
+}
+
+.el-tabs__nav-wrap::after {
+  background-color: var(--lv-line-2);
+}
+
+.el-table {
+  color: var(--lv-ink-2);
+
+  th.el-table__cell {
+    background: var(--lv-surface-2) !important;
+    color: var(--lv-ink-2);
+    font-weight: 600;
+  }
+}
+
+.el-table--border,
+.el-table--group {
+  border-color: var(--lv-line-2);
+}
+
+.el-pagination.is-background .el-pager li:not(.disabled).active {
+  background-color: var(--lv-seal);
+  border-color: var(--lv-seal);
+}
+
+.el-tag {
+  border-radius: 6px;
+}
+
+.el-alert {
+  border-radius: var(--lv-r-md);
+}
+
+.el-loading-mask {
+  background-color: rgba(252, 252, 251, .72);
+}
+
+/* ══════════ 侧栏（深色 rail） ══════════ */
+
+#app .sidebar-container {
+  background: linear-gradient(180deg, var(--lv-rail), var(--lv-rail-2));
+  box-shadow: none;
+  border-right: 1px solid rgba(255, 255, 255, .06);
+
+  .el-menu {
+    background: transparent !important;
+  }
+
+  .el-menu-item,
+  .el-submenu__title {
+    font-size: 13.5px;
+    letter-spacing: .01em;
+  }
+
+  /* 激活项：印章红左侧竖条 + 淡淡红底 */
+  .theme-dark .el-menu-item.is-active::before,
+  &.theme-dark .el-menu-item.is-active::before {
+    background-color: rgba(163, 35, 31, .18);
+    border-right: 0;
+    border-left: 3px solid var(--lv-seal);
+  }
+
+  .theme-dark .el-submenu.is-active > .el-submenu__title,
+  &.theme-dark .el-submenu.is-active > .el-submenu__title {
+    color: #fff !important;
+  }
+
+  .theme-dark .el-menu-item:not(.is-active):hover::before,
+  &.theme-dark .el-menu-item:not(.is-active):hover::before {
+    background-color: rgba(255, 255, 255, .06);
+  }
+}
+
+/* 折叠态弹出菜单（深色） */
+.el-menu--vertical .el-menu--popup,
+.el-menu--popup {
+  background: var(--lv-rail) !important;
+  border-radius: 10px;
+
+  .el-menu-item {
+    background: transparent !important;
+    color: rgba(238, 241, 245, .82) !important;
+
+    &:hover {
+      background: rgba(255, 255, 255, .07) !important;
+      color: #fff !important;
+    }
+
+    &.is-active {
+      color: #fff !important;
+      background: rgba(163, 35, 31, .24) !important;
+    }
+  }
+}
+
+/* ══════════ 顶部栏 ══════════ */
+
+.navbar {
+  border-bottom: 1px solid var(--lv-line-2);
+}
+
+/* 顶部栏左侧品牌标识 */
+.lv-navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  margin-right: 18px;
+  padding-right: 18px;
+  height: 22px;
+  border-right: 1px solid var(--lv-line-2);
+  user-select: none;
+}
+
+/* 右侧「律衡」克制标识 */
+.lv-navbar-mark {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  margin-right: 6px;
+  border: 1px solid var(--lv-seal-line);
+  border-radius: 999px;
+  background: var(--lv-seal-soft);
+  color: var(--lv-seal);
+  font-family: var(--lv-serif);
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  user-select: none;
+}
+
+/* ══════════ 页签栏 ══════════ */
+
+.tags-view-container {
+  border-bottom: 1px solid var(--lv-line-2);
+  box-shadow: none !important;
+}
+
+.tags-view-item.active {
+  background: var(--lv-seal-soft) !important;
+  border-color: var(--lv-seal-line) !important;
+  color: var(--lv-seal) !important;
+}
+
+/* ══════════ 小工具类 ══════════ */
+
+.lv-serif {
+  font-family: var(--lv-serif);
+}
+
+.lv-muted {
+  color: var(--lv-ink-3);
+}
+
+.lv-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 检索关键词高亮 */
+.lv-article-text mark,
+.lv-hl {
+  background: rgba(163, 35, 31, .12);
+  color: var(--lv-seal);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* 法条正文排版 */
+.lv-article-body {
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: var(--lv-ink-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 统计小标签 */
+.lv-stat-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 1px solid var(--lv-line-2);
+  border-radius: 8px;
+  background: var(--lv-surface-2);
+  font-size: 11.5px;
+  color: var(--lv-ink-3);
+  white-space: nowrap;
+
+  b {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--lv-ink);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ---- 侧栏红点（代理审批被拒绝） ---- */
+.lv-menu-dot {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #e34d59;
+  box-shadow: 0 0 0 3px rgba(227, 77, 89, 0.16);
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   律衡 · LawDesk — UI 精修层 v2（2026-11-19）
+   目标：全站统一的字号/间距/密度/状态色/骨架屏/空状态/命令面板/深色模式
+   对标：Harvey（极简排版与节奏）、Ironclad（对象有状态、按角色给深度）、
+        Clio / MyCase（卡片 + 常驻搜索 + 侧栏导航）、Relativity（数据密集表）、
+        律宝 / Focase（国内律所工作流与审批）
+   规范要点：表格视图内 ≤3 档字号（12 元信息 / 13.5 正文 / 15 卡片标题）；
+        行分隔线 1px 且不透明度 8–12%；单元内边距 16px；每屏主指标 ≤7 个。
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ══════════ 1. 设计令牌（尺寸 / 节奏 / 动效） ══════════ */
+
+:root {
+  --lv-fs-meta: 12px;
+  --lv-fs-body: 13.5px;
+  --lv-fs-lead: 15px;
+  --lv-fs-h3: 17px;
+  --lv-fs-h2: 22px;
+  --lv-fs-kpi: 28px;
+
+  --lv-sp-1: 4px;
+  --lv-sp-2: 8px;
+  --lv-sp-3: 12px;
+  --lv-sp-4: 16px;
+  --lv-sp-5: 20px;
+  --lv-sp-6: 24px;
+  --lv-sp-8: 32px;
+
+  /* 舒适密度（用户在首轮选择「舒适：行高 48–52」） */
+  --lv-row-h: 52px;
+  --lv-th-h: 46px;
+  --lv-cell-px: 16px;
+
+  --lv-r-xs: 6px;
+  --lv-shadow-lg: 0 18px 48px rgba(16, 24, 40, .16), 0 4px 10px rgba(16, 24, 40, .06);
+  --lv-ring: 0 0 0 3px rgba(163, 35, 31, .16);
+  --lv-ease: cubic-bezier(.3, .3, .3, 1);
+  --lv-dur-1: 150ms;
+  --lv-dur-2: 220ms;
+}
+
+/* 表格里数字统一等宽，避免列抖动 */
+.el-table .cell,
+.lv-num,
+.lv-kpi-value,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ══════════ 2. 密度（舒适）与表格精修 ══════════ */
+
+.el-table th.el-table__cell {
+  height: var(--lv-th-h);
+  padding: 0;
+  font-size: var(--lv-fs-meta);
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--lv-ink-3);
+  background: var(--lv-surface-2) !important;
+  border-bottom: 1px solid var(--lv-line);
+}
+
+.el-table td.el-table__cell {
+  height: var(--lv-row-h);
+  padding: 0;
+  font-size: var(--lv-fs-body);
+  color: var(--lv-ink-2);
+  border-bottom: 1px solid var(--lv-line-2);
+}
+
+.el-table .cell {
+  padding-left: var(--lv-cell-px);
+  padding-right: var(--lv-cell-px);
+  line-height: 1.55;
+}
+
+.el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+  background: var(--lv-surface-2) !important;
+}
+
+.el-table__body tr.current-row > td.el-table__cell {
+  background: var(--lv-seal-soft) !important;
+}
+
+.el-table::before,
+.el-table__fixed::before {
+  display: none;
+}
+
+/* ══════════ 固定列表层不透明（否则右侧操作列会与底层表格内容重叠出"拖影"） ══════════ */
+
+.el-table__fixed,
+.el-table__fixed-right {
+  z-index: 3 !important;
+  background: var(--lv-surface) !important;
+}
+
+.el-table__fixed .el-table__fixed-header-wrapper,
+.el-table__fixed .el-table__fixed-body-wrapper,
+.el-table__fixed-right .el-table__fixed-header-wrapper,
+.el-table__fixed-right .el-table__fixed-body-wrapper {
+  background: var(--lv-surface) !important;
+}
+
+.el-table__fixed th.el-table__cell,
+.el-table__fixed td.el-table__cell,
+.el-table__fixed-right th.el-table__cell,
+.el-table__fixed-right td.el-table__cell {
+  background: var(--lv-surface) !important;
+}
+
+.el-table__fixed .el-table__body tr:hover > td.el-table__cell,
+.el-table__fixed-right .el-table__body tr:hover > td.el-table__cell {
+  background: var(--lv-surface-2) !important;
+}
+
+.el-table__fixed .el-table__body tr.current-row > td.el-table__cell,
+.el-table__fixed-right .el-table__body tr.current-row > td.el-table__cell {
+  background: var(--lv-seal-soft) !important;
+}
+
+/* 表格内的次要行文字（名称下的小字） */
+.lv-cell-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--lv-fs-meta);
+  color: var(--lv-ink-4);
+  line-height: 1.5;
+}
+
+/* 工具栏里的筛选与搜索统一高度 */
+.el-input--small .el-input__inner,
+.el-select--small .el-input__inner {
+  height: 34px;
+  line-height: 34px;
+}
+
+/* ══════════ 3. 页头 / 工具栏 / 卡片节奏 ══════════ */
+
+.lv-page {
+  padding: 20px 24px 32px;
+}
+
+.lv-page-head {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--lv-line-2);
+}
+
+.lv-page-title {
+  font-size: var(--lv-fs-h2);
+  letter-spacing: .015em;
+}
+
+.lv-page-sub {
+  max-width: 78ch;
+}
+
+.lv-panel {
+  border-radius: var(--lv-r-md);
+}
+
+.lv-panel-head {
+  padding: 14px 20px;
+}
+
+.lv-panel-body {
+  padding: 20px;
+}
+
+/* 统一工具条（筛选 + 操作） */
+.lv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-line);
+  border-radius: var(--lv-r-md);
+  box-shadow: var(--lv-shadow-xs);
+  margin-bottom: 14px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.lv-toolbar-meta {
+  font-size: var(--lv-fs-meta);
+  color: var(--lv-ink-4);
+}
+
+/* ══════════ 4. 指标卡（每屏 ≤7 个） ══════════ */
+
+.lv-stat-row {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  align-items: stretch;
+  margin-bottom: 16px;
+  /* 默认四列；下面按子卡数量改成能整除的列数，避免末行空格。
+     六张卡（首页 KPI、授权、用印）锁死三档：≥1300 六列、900–1300 三列、<900 两列。 */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lv-stat-row:has(> :nth-child(1):last-child) { grid-template-columns: minmax(0, 1fr); }
+.lv-stat-row:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lv-stat-row:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lv-stat-row:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lv-stat-row:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.lv-stat-row:has(> :nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.lv-stat-row:has(> :nth-child(7):last-child) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.lv-stat-row:has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 1299px) {
+  .lv-stat-row:has(> :nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lv-stat-row:has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 899px) {
+  .lv-stat-row:has(> :nth-child(4):last-child),
+  .lv-stat-row:has(> :nth-child(6):last-child),
+  .lv-stat-row:has(> :nth-child(8):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 首页功能入口。列数锁在主题层，页面只改配置数组。
+   ≥1300 四列、900–1300 三列、<900 两列。数量不能整除时末行撑满。 */
+.lv-entry-grid {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  align-items: stretch;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lv-entry-grid > :last-child:nth-child(4n + 1) { grid-column: span 4; }
+.lv-entry-grid > :nth-last-child(2):nth-child(4n + 1),
+.lv-entry-grid > :last-child:nth-child(4n + 2) { grid-column: span 2; }
+.lv-entry-grid > :nth-last-child(3):nth-child(4n + 1) { grid-column: span 2; }
+
+@media (max-width: 1299px) {
+  .lv-entry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lv-entry-grid > :last-child:nth-child(4n + 1),
+  .lv-entry-grid > :nth-last-child(2):nth-child(4n + 1),
+  .lv-entry-grid > :last-child:nth-child(4n + 2),
+  .lv-entry-grid > :nth-last-child(3):nth-child(4n + 1) { grid-column: auto; }
+  .lv-entry-grid > :last-child:nth-child(3n + 1) { grid-column: span 3; }
+  .lv-entry-grid > :nth-last-child(2):nth-child(3n + 1) { grid-column: span 2; }
+}
+
+@media (max-width: 899px) {
+  .lv-entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lv-entry-grid > :last-child:nth-child(4n + 1),
+  .lv-entry-grid > :nth-last-child(2):nth-child(4n + 1),
+  .lv-entry-grid > :last-child:nth-child(4n + 2),
+  .lv-entry-grid > :nth-last-child(3):nth-child(4n + 1),
+  .lv-entry-grid > :last-child:nth-child(3n + 1),
+  .lv-entry-grid > :nth-last-child(2):nth-child(3n + 1) { grid-column: auto; }
+  .lv-entry-grid > :last-child:nth-child(odd) { grid-column: span 2; }
+}
+
+.lv-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-width: 0;
+  height: auto;
+  padding: 14px 16px 15px;
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-line);
+  border-radius: var(--lv-r-md);
+  box-shadow: var(--lv-shadow-xs);
+  box-sizing: border-box;
+  transition: box-shadow var(--lv-dur-1) var(--lv-ease), transform var(--lv-dur-1) var(--lv-ease);
+}
+
+button.lv-stat {
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  appearance: none;
+  cursor: pointer;
+}
+
+.lv-stat .lv-pill {
+  height: 16px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+
+.lv-stat:hover {
+  box-shadow: var(--lv-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.lv-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--lv-fs-meta);
+  line-height: 1.3;
+  color: var(--lv-ink-4);
+  letter-spacing: .04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lv-stat-value {
+  margin-top: 6px;
+  min-width: 0;
+  min-height: calc(var(--lv-fs-kpi) * 1.1);
+  font-family: var(--lv-serif);
+  font-size: var(--lv-fs-kpi);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--lv-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lv-stat-value.is-seal { color: var(--lv-seal); }
+.lv-stat-value.is-high { color: var(--lv-high); }
+.lv-stat-value.is-pass { color: var(--lv-pass); }
+
+.lv-stat-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  min-width: 0;
+  font-size: var(--lv-fs-meta);
+  line-height: 1.3;
+  color: var(--lv-ink-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 可点击的指标卡（用于筛选） */
+.lv-stat.is-clickable { cursor: pointer; }
+
+.lv-stat.is-active {
+  border-color: var(--lv-seal-line);
+  background: var(--lv-seal-soft);
+  box-shadow: inset 0 0 0 1px var(--lv-seal-line);
+}
+
+/* ══════════ 5. 状态胶囊 / 风险标签 ══════════ */
+
+.lv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: var(--lv-fs-meta);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.lv-pill--high { color: var(--lv-high); background: var(--lv-high-bg); border-color: rgba(180, 35, 24, .18); }
+.lv-pill--mid { color: var(--lv-mid); background: var(--lv-mid-bg); border-color: rgba(181, 71, 8, .18); }
+.lv-pill--low { color: var(--lv-low); background: var(--lv-low-bg); border-color: var(--lv-line); }
+.lv-pill--pass { color: var(--lv-pass); background: var(--lv-pass-bg); border-color: rgba(6, 118, 71, .18); }
+.lv-pill--info { color: var(--lv-blue); background: var(--lv-blue-soft); border-color: rgba(30, 64, 175, .16); }
+.lv-pill--seal { color: var(--lv-seal); background: var(--lv-seal-soft); border-color: var(--lv-seal-line); }
+.lv-pill--away {
+  color: #3f5b76;
+  background: #eef3f8;
+  border-color: #d7e2ec;
+}
+
+.lv-pill--muted { color: var(--lv-ink-3); background: var(--lv-surface-2); border-color: var(--lv-line-2); }
+
+/* 状态点 */
+.lv-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lv-ink-4);
+  flex: none;
+}
+
+/* ══════════ 6. 空状态 / 骨架屏 ══════════ */
+
+.lv-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 56px 24px;
+  text-align: center;
+  color: var(--lv-ink-4);
+}
+
+.lv-empty-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px dashed var(--lv-line-3);
+  color: var(--lv-ink-4);
+  font-family: var(--lv-serif);
+  font-size: 18px;
+  background: var(--lv-surface-2);
+}
+
+.lv-empty-title {
+  font-size: var(--lv-fs-lead);
+  color: var(--lv-ink-2);
+  font-weight: 500;
+}
+
+.lv-empty-desc {
+  font-size: var(--lv-fs-meta);
+  max-width: 46ch;
+  line-height: 1.75;
+}
+
+.lv-empty-actions {
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.lv-skel {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--lv-surface-3) 25%, var(--lv-surface-2) 37%, var(--lv-surface-3) 63%);
+  background-size: 400% 100%;
+  animation: lv-skel 1.3s ease infinite;
+}
+
+.lv-skel--text { height: 12px; margin: 8px 0; }
+.lv-skel--title { height: 18px; width: 42%; }
+.lv-skel--card { height: 88px; border-radius: var(--lv-r-md); }
+
+.lv-skel-rows { padding: 6px 20px 16px; }
+
+.lv-skel-rows .lv-skel-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--lv-row-h);
+  border-bottom: 1px solid var(--lv-line-2);
+}
+
+@keyframes lv-skel {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-skel { animation: none; }
+}
+
+/* ══════════ 7. 键盘与焦点可见性（可达性） ══════════ */
+
+.lv-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--lv-line-3);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--lv-surface-2);
+  color: var(--lv-ink-3);
+  font-family: var(--lv-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+
+button:focus-visible,
+a:focus-visible,
+.el-button:focus-visible,
+.lv-stat.is-clickable:focus-visible {
+  outline: none;
+  box-shadow: var(--lv-ring);
+}
+
+/* ══════════ 8. 命令面板（Ctrl+K） ══════════ */
+
+.lv-cmd-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  background: rgba(16, 20, 27, .42);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+}
+
+.lv-cmd {
+  width: min(660px, 92vw);
+  max-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-line);
+  border-radius: 14px;
+  box-shadow: var(--lv-shadow-lg);
+  overflow: hidden;
+}
+
+.lv-cmd-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--lv-line-2);
+}
+
+.lv-cmd-input input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--lv-sans);
+  font-size: 15px;
+  color: var(--lv-ink);
+}
+
+.lv-cmd-input input::placeholder { color: var(--lv-ink-4); }
+
+.lv-cmd-body {
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.lv-cmd-group {
+  padding: 8px 10px 4px;
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--lv-ink-4);
+}
+
+.lv-cmd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: var(--lv-fs-body);
+  color: var(--lv-ink-2);
+}
+
+.lv-cmd-item .lv-cmd-path {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--lv-ink-4);
+}
+
+.lv-cmd-item.is-active {
+  background: var(--lv-seal-soft);
+  color: var(--lv-seal);
+}
+
+.lv-cmd-item.is-active .lv-cmd-path { color: rgba(163, 35, 31, .7); }
+
+.lv-cmd-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--lv-line-2);
+  background: var(--lv-surface-2);
+  font-size: 11.5px;
+  color: var(--lv-ink-4);
+}
+
+.lv-cmd-empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--lv-ink-4);
+  font-size: var(--lv-fs-body);
+}
+
+/* 顶栏里的命令入口 */
+.lv-cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+  margin-right: 6px;
+  border: 1px solid var(--lv-line);
+  border-radius: 8px;
+  background: var(--lv-surface-2);
+  color: var(--lv-ink-4);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color var(--lv-dur-1), color var(--lv-dur-1);
+}
+
+.lv-cmd-trigger:hover {
+  border-color: var(--lv-line-3);
+  color: var(--lv-ink-2);
+}
+
+/* ══════════ 10. 页面切换与细节 ══════════ */
+
+.fade-transform-enter-active,
+.fade-transform-leave-active {
+  transition: all var(--lv-dur-2) var(--lv-ease);
+}
+
+.lv-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-family: var(--lv-serif);
+  font-size: var(--lv-fs-h3);
+  font-weight: 600;
+  color: var(--lv-ink);
+}
+
+.lv-section-title .en {
+  font-family: var(--lv-sans);
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--lv-ink-4);
+  font-weight: 400;
+}
+
+/* 键值对元信息行（详情页头部） */
+.lv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: var(--lv-fs-meta);
+  color: var(--lv-ink-4);
+}
+
+.lv-meta em {
+  font-style: normal;
+  color: var(--lv-ink-3);
+  margin-right: 5px;
+}
+
+/* 抽屉/对话框标题节奏 */
+.el-dialog__header {
+  padding: 18px 22px 12px;
+  border-bottom: 1px solid var(--lv-line-2);
+}
+
+.el-dialog__title {
+  font-family: var(--lv-serif);
+  font-size: var(--lv-fs-h3);
+  font-weight: 600;
+  color: var(--lv-ink);
+}
+
+.el-dialog__body {
+  padding: 18px 22px;
+}
+
+.el-dialog__footer {
+  padding: 12px 22px 18px;
+  border-top: 1px solid var(--lv-line-2);
+}
+
+.el-drawer__header {
+  margin-bottom: 0;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--lv-line-2);
+  color: var(--lv-ink);
+  font-family: var(--lv-serif);
+  font-size: var(--lv-fs-h3);
+}
+
+.el-drawer__body {
+  padding: 18px 22px;
+}
+
+/* 窄屏：页头不挤压 */
+@media (max-width: 900px) {
+  .lv-page { padding: 16px 14px 24px; }
+  .el-table .cell { padding-left: 10px; padding-right: 10px; }
+  .lv-stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ══════════ 11. 侧栏徽标（统一入口 lvheng/alerts.js › badgeOf） ══════════ */
+
+.lv-menu-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: auto;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-family: var(--lv-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: #b42318;
+  box-shadow: 0 0 0 2px rgba(180, 35, 24, .18);
+}
+
+.lv-menu-badge.is-warn {
+  background: #b54708;
+  box-shadow: 0 0 0 2px rgba(181, 71, 8, .18);
+}
+
+.lv-menu-badge.is-dot {
+  min-width: 7px;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* 侧栏折叠时收起数字，只留小圆点 */
+.hideSidebar .sidebar-container .lv-menu-badge:not(.is-dot) {
+  display: none;
+}
+
+/* 旧红点（保留兼容：代理审批页自绘的 .lv-menu-dot） */
+.lv-menu-dot {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #e5484d;
+  box-shadow: 0 0 0 3px rgba(229, 72, 77, .16);
+}
+
+/* 骨架屏容器 */
+.lv-skel-table { padding: 0; }
+.lv-skel-head {
+  display: flex;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--lv-surface-2);
+  border-bottom: 1px solid var(--lv-line);
+}
+.lv-skel-head .lv-skel { height: 10px; margin: 0; }
+.lv-skel-row .lv-skel { margin: 0; }
+.lv-skel-wrap { width: 100%; }
+
+/* Element 默认把空状态收成 50% 宽、60px 行高，骨架/空态会被挤扁 */
+.el-table__empty-text {
+  width: 100% !important;
+  line-height: 1.5 !important;
+  color: var(--lv-ink-4);
+}
+
+/* AI 结论免责提示（引擎结果区，深浅色自动适配） */
+.ai-disclaimer {
+  margin: 10px 0 4px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--lv-seal);
+  background: var(--lv-seal-soft);
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--lv-ink-3);
+}
+
+/* ══════════ 系统管理 / 监控 / 工具：向 .lv-page 靠拢 ══════════ */
+
+.app-container {
+  padding: 20px 22px 28px;
+  color: var(--lv-ink);
+  background: transparent;
+}
+
+.app-container > .el-form--inline,
+.app-container .content-inner > .el-form--inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+  padding: 12px 14px 4px;
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-line);
+  border-radius: var(--lv-r-md);
+  box-shadow: var(--lv-shadow-xs);
+}
+
+.app-container > .el-form--inline .el-form-item,
+.app-container .content-inner > .el-form--inline .el-form-item {
+  margin-bottom: 8px;
+}
+
+.app-container .el-form-item__label {
+  color: var(--lv-ink-3);
+}
+
+.app-container .mb8 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-line);
+  border-radius: var(--lv-r-md);
+}
+
+.app-container .el-table {
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-line);
+  border-radius: var(--lv-r-md);
+  overflow: hidden;
+  color: var(--lv-ink-2);
+}
+
+.app-container .el-table__empty-block {
+  background: var(--lv-surface);
+  min-height: 160px;
+}
+
+.app-container .el-table__empty-text {
+  color: var(--lv-ink-4);
+}
+
+.app-container .link-type,
+.link-type,
+.link-type:focus {
+  color: var(--lv-seal);
+}
+
+.app-container .link-type:hover,
+.link-type:hover {
+  color: var(--lv-seal-dark);
+}
+
+.tree-sidebar-content {
+  background: var(--lv-surface);
+  color: var(--lv-ink);
+}
+
+.detail-card {
+  border-color: var(--lv-line);
+  background: var(--lv-surface);
+}
+
+.detail-card-title {
+  background: var(--lv-surface-2);
+  color: var(--lv-ink);
+  border-bottom-color: var(--lv-line);
+}
+
+.detail-card-title i { color: var(--lv-seal); }
+
+.detail-label { color: var(--lv-ink-4); }
+.detail-value { color: var(--lv-ink-2); }
+
+@import './modern-ui.scss';
+
+/* ══════════ 统计卡栅格：按张数锁列（写在 import 之后，同权重后写胜出） ══════════
+   modern-ui.scss 把 .lv-stat-row 统一锁成 4 列（!important），授权页 6 张卡会掉成 4+2、
+   <900 的 4 张卡也挤成 4 列。这里按用户 2026-11-19 指定的三档补回：
+   ≥1300 六列 / 900–1299 三列 / <900 两列；5 张卡始终单行。 */
+@media (min-width: 1300px) {
+  .lv-stat-row--n5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .lv-stat-row--n6 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+}
+
+@media (min-width: 900px) and (max-width: 1299px) {
+
+  .lv-stat-row--n6 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 899px) {
+  .lv-stat-row,
+  .lv-stat-row--n4,
+  .lv-stat-row--n6 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+

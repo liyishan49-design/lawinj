@@ -1,0 +1,662 @@
+/* =============================================================================
+ * 统一法律实务工作台 · 壳子与数据页样式
+ * 目标：窄导航 + 主工作区 + 右侧口径抽屉；
+ *       数据页一律高信息密度列表（行高 34px、字号 12.5px、表头 12px）。
+ * 注意：这里是「叠加层」，不覆盖既有 theme.scss / modern-ui.scss 的色板变量，
+ *       只补壳子尺寸与列表密度，避免两套主题互相打架。
+ * ========================================================================== */
+
+:root {
+  --lv-rail-width: 54px;
+  --lv-row-h: 34px;
+  --lv-font-dense: 12.5px;
+}
+
+/* ============================================================================
+ * 原生质感基底（阶段 4 收口 · 第 1 项）
+ * 目的：把叠加层的「冷灰 SaaS」观感换回律衡原生「暖纸 + 朱印 + 细线」；
+ *       只改视觉（色/字/线/微阴影），不动布局与交互（54px 窄栏、抽屉分栏、
+ *       高密度行高、可搜索列表、第 1–9 项结构修复全部保留）。
+ * ========================================================================== */
+.app-main {
+  background: var(--lv-paper);
+}
+
+.lv-page__title {
+  font-family: var(--lv-serif);
+  font-size: var(--lv-fs-h2);
+  letter-spacing: 0.02em;
+  color: var(--lv-ink);
+}
+
+.lv-page__sub,
+.lv-page__case {
+  font-size: var(--lv-fs-meta);
+  color: var(--lv-ink-3);
+}
+
+.lv-toolbar {
+  border-bottom: 1px solid var(--lv-line);
+  padding-bottom: 6px;
+}
+
+.lv-dense-table {
+  font-size: var(--lv-fs-body);
+  border-radius: var(--lv-r-sm);
+  overflow: hidden;
+}
+
+.lv-dense-table th,
+.lv-dense-table .el-table__header th {
+  background: var(--lv-th-bg) !important;
+  color: var(--lv-ink-2) !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.lv-dense-table .el-table__row:hover > td {
+  background: var(--lv-surface-2) !important;
+}
+
+.lv-dense-table .el-table__row > td {
+  border-bottom: 1px solid var(--lv-line-3);
+}
+
+.lv-insight,
+.lv-related-block,
+.lv-drawer-section,
+.lv-form-section {
+  border-color: var(--lv-line-2);
+}
+
+.lv-insight {
+  background: var(--lv-surface);
+}
+
+.el-card {
+  border-color: var(--lv-line-2) !important;
+  border-radius: var(--lv-r-md) !important;
+  box-shadow: var(--lv-shadow-xs) !important;
+  background: var(--lv-surface);
+}
+
+.el-table {
+  color: var(--lv-ink);
+}
+
+.el-table th {
+  font-weight: 600;
+}
+
+.el-button--primary {
+  background-color: var(--lv-seal);
+  border-color: var(--lv-seal);
+}
+
+.el-button--primary:hover,
+.el-button--primary:focus {
+  background-color: var(--lv-seal);
+  border-color: var(--lv-seal);
+  filter: brightness(1.06);
+}
+
+.el-tag {
+  border-radius: var(--lv-r-xs);
+}
+
+/* ============================================================================
+ * 自适应分辨率 / 高 DPI（阶段 4 收口 · 第 5 项）
+ * 目标：1366×768 · 1920×1080 · 2560×1440 · 3440×1440 与 125%/150% 缩放下均协调，
+ *       且 document.documentElement.scrollWidth <= window.innerWidth。
+ * ========================================================================== */
+:root {
+  --lv-drawer-w: clamp(360px, 28vw, 520px);
+}
+
+/* 1) 流式弹性主容器：任何 flex 子项都允许收缩，杜绝表格撑破视口 */
+.app-wrapper,
+.main-container,
+.app-main,
+.lv-page,
+.lv-split,
+.lv-split > *,
+.lv-toolbar,
+.lv-toolbar > *,
+.lv-page__head,
+.lv-form-grid,
+.lv-form-grid > * {
+  min-width: 0;
+}
+
+.main-container,
+.app-main {
+  max-width: 100%;
+}
+
+.app-main {
+  overflow-x: hidden;
+}
+
+/* 2) 右侧抽屉：clamp 动态宽度；<1440px 自动切换为带遮罩的浮层覆盖 */
+.lv-kb-drawer {
+  width: var(--lv-drawer-w) !important;
+}
+
+.app-wrapper.lv-kb-open .main-container {
+  margin-right: var(--lv-drawer-w) !important;
+}
+
+.lv-kb-mask {
+  display: none;
+}
+
+@media (max-width: 1439px) {
+  .app-wrapper.lv-kb-open .main-container {
+    margin-right: 0 !important;
+  }
+
+  .lv-kb-drawer.is-open {
+    box-shadow: -18px 0 48px rgba(20, 26, 34, 0.28);
+  }
+
+  .lv-kb-mask.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(20, 26, 34, 0.32);
+  }
+}
+
+/* 案件详情抽屉同样走 clamp，矮屏/高缩放不挤压主表 */
+.lv-case-drawer.el-drawer {
+  width: clamp(360px, 30vw, 560px) !important;
+}
+
+@media (max-width: 1439px) {
+  .lv-case-drawer.el-drawer {
+    width: min(92vw, 560px) !important;
+  }
+}
+
+/* 3) 顶栏、筛选栏、表格列自适应 */
+.navbar .right-menu,
+.navbar .lv-navbar-case,
+.navbar .lv-navbar-brand {
+  min-width: 0;
+}
+
+.lv-navbar-case {
+  max-width: 42vw;
+}
+
+.lv-kb-trigger {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.lv-toolbar > .lv-toolbar__spacer {
+  flex: 1 1 auto;
+}
+
+.el-table col {
+  min-width: 0;
+}
+
+.el-table .cell {
+  word-break: break-word;
+}
+
+/* 4) 弹窗视口安全高度 */
+.el-dialog {
+  max-width: 92vw;
+  margin-top: 8vh !important;
+}
+
+.el-dialog__body {
+  max-height: calc(85vh - 110px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+@media (max-height: 820px) {
+  .el-dialog {
+    margin-top: 4vh !important;
+  }
+
+  .el-dialog__body {
+    max-height: calc(92vh - 120px);
+  }
+}
+
+/* ============================================================================
+ * 「查最高法实务答复」统一入口（阶段 4 收口 · 第 3 项）
+ * ========================================================================== */
+.lv-ask-kb {
+  border-color: var(--lv-seal-line, rgba(163, 35, 31, 0.35)) !important;
+  color: var(--lv-seal) !important;
+}
+
+.lv-ask-kb:hover {
+  background: var(--lv-seal-soft, rgba(163, 35, 31, 0.08)) !important;
+}
+
+.lv-editor-askbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed var(--lv-line);
+}
+
+.lv-editor-askbar__hint {
+  font-size: 12px;
+  color: var(--lv-ink-3);
+  line-height: 1.6;
+}
+
+.lv-section-ops {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* 编辑面统一为原生「纸面」排版：衬线正文、宽行距，插入答复后仍像法律文书 */
+.lv-content-edit .el-textarea__inner,
+.lv-catalog-edit .el-textarea__inner,
+.lv-calc-doc-edit .el-textarea__inner {
+  font-family: var(--lv-serif);
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: var(--lv-ink);
+  background: var(--lv-surface);
+  border-color: var(--lv-line-2);
+}
+
+.lv-content-edit .el-textarea__inner:focus,
+.lv-catalog-edit .el-textarea__inner:focus,
+.lv-calc-doc-edit .el-textarea__inner:focus {
+  border-color: var(--lv-seal);
+}
+
+/* ── 信源自愈：失败原因与失败次数 ─────────────────────────────── */
+.lv-poll__err {
+  color: var(--lv-ink-3);
+  font-size: 12px;
+}
+
+.lv-poll__fail {
+  margin-left: 6px;
+  color: var(--lv-seal);
+  font-size: 11px;
+}
+
+/* 主工作区铺满：业务页最外层不再保留历史固定宽度，一律 100% 自适应 */
+.app-wrapper .main-container .app-main,
+.app-wrapper .main-container .app-main > .lv-page,
+.app-wrapper .main-container .app-main > div {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+
+/* 3) 顶栏三段式：左（☰ + 品牌）/ 中（命令搜索）/ 右（案件 + 答案库 + 用户） */
+.navbar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 14px !important;
+  box-sizing: border-box;
+  overflow: visible !important;
+}
+
+.lv-navbar-right {
+  flex: 0 0 auto;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.navbar .lv-cmd-center {
+  flex: 1 1 auto;
+  min-width: 120px;
+  max-width: 460px;
+}
+
+.navbar .lv-navbar-case {
+  flex: 0 1 auto;
+  max-width: 260px !important;
+  min-width: 0;
+}
+
+.navbar .lv-kb-trigger {
+  flex: 0 0 auto;
+}
+
+.navbar .right-menu {
+  flex: 0 0 auto;
+  margin-left: 0 !important;
+}
+
+@media (max-width: 1439px) {
+  .lv-navbar-brand-sub,
+  .navbar .lv-navbar-mark {
+    display: none !important;
+  }
+
+  .navbar .lv-cmd-center {
+    max-width: 260px;
+  }
+}
+
+/* =========================================================
+ * 永久固定宣纸卡片侧边导航（覆盖暗色侧栏与白底浅字冲突）
+ *
+ * 说明：本段由用户提供，仅在 `#app .lv-nav-drawer` 上补了 `padding:0; margin:0`
+ * 两条声明——根元素是 <aside>，会被 assets/styles/index.scss:100 的全局
+ * `aside{padding:8px 24px;margin-bottom:20px;line-height:32px}` 命中，
+ * 不重置会让品牌头整体内缩 24px、卡片底部少 20px。
+ * ========================================================= */
+#app .sidebar-container,
+.navbar .lv-nav-toggle,
+.navbar .hamburger-container {
+  display: none !important;
+}
+
+#app .lv-nav-drawer {
+  position: fixed !important;
+  top: 12px !important;
+  left: 12px !important;
+  bottom: 12px !important;
+  width: 244px !important;
+  z-index: 1001 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: var(--lv-paper, #fbf7f0) !important;
+  border: 1px solid var(--lv-line, #e4d7c3) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 16px rgba(43, 33, 24, 0.05) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: normal !important;
+}
+
+.lv-nav-drawer__brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 16px 16px 14px !important;
+  border-bottom: 1px solid var(--lv-line, #e4d7c3) !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+  background: transparent !important;
+}
+
+.lv-nav-drawer__seal {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  background: var(--lv-seal, #a63a2b) !important;
+  color: #fffaf3 !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 2px 6px rgba(166, 58, 43, 0.25) !important;
+}
+
+.lv-nav-drawer__title {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--lv-ink-1, #2b2118) !important;
+  line-height: 1.25 !important;
+}
+
+.lv-nav-drawer__subtitle {
+  font-size: 11px !important;
+  color: var(--lv-ink-3, #7a6a58) !important;
+  margin-top: 2px !important;
+}
+
+.lv-nav-drawer__body {
+  flex: 1 !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 8px 8px 12px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(138, 120, 98, 0.35) transparent !important;
+
+  &::-webkit-scrollbar {
+    width: 4px !important;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(138, 120, 98, 0.35) !important;
+    border-radius: 4px !important;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+}
+
+/* 彻底清除暗色背景与白底浅字残留 */
+.lv-nav-drawer .el-menu,
+.lv-nav-drawer .el-menu--inline,
+.lv-nav-drawer .el-submenu,
+.lv-nav-drawer .el-submenu__title,
+.lv-nav-drawer .el-menu-item {
+  background-color: transparent !important;
+  background: transparent !important;
+  border-right: none !important;
+}
+
+.lv-nav-drawer .lv-nav-menu > div > .el-submenu > .el-submenu__title,
+.lv-nav-drawer .lv-nav-menu > div > .el-menu-item {
+  height: 40px !important;
+  line-height: 40px !important;
+  padding: 0 12px !important;
+  margin: 2px 0 !important;
+  border-radius: 10px !important;
+  color: var(--lv-ink-1, #2b2118) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.lv-nav-drawer .el-menu--inline .el-menu-item,
+.lv-nav-drawer .el-menu--inline .el-submenu__title {
+  height: 36px !important;
+  line-height: 36px !important;
+  padding-left: 34px !important;
+  padding-right: 12px !important;
+  margin: 2px 0 !important;
+  border-radius: 9px !important;
+  color: var(--lv-ink-2, #57493a) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+
+.lv-nav-drawer .el-menu--inline .el-menu--inline .el-menu-item {
+  padding-left: 48px !important;
+}
+
+.lv-nav-drawer .svg-icon,
+.lv-nav-drawer i {
+  color: var(--lv-ink-3, #7a6a58) !important;
+  margin-right: 8px !important;
+}
+
+.lv-nav-drawer .el-submenu__icon-arrow {
+  right: 10px !important;
+  margin-right: 0 !important;
+  color: var(--lv-ink-3, #7a6a58) !important;
+}
+
+.lv-nav-drawer .el-menu-item:hover,
+.lv-nav-drawer .el-submenu__title:hover {
+  background-color: rgba(166, 58, 43, 0.06) !important;
+  color: var(--lv-seal, #a63a2b) !important;
+
+  .svg-icon,
+  i {
+    color: var(--lv-seal, #a63a2b) !important;
+  }
+}
+
+.lv-nav-drawer .el-menu-item.is-active {
+  background-color: rgba(166, 58, 43, 0.10) !important;
+  color: var(--lv-seal, #a63a2b) !important;
+  font-weight: 600 !important;
+
+  .svg-icon,
+  i {
+    color: var(--lv-seal, #a63a2b) !important;
+  }
+}
+
+.lv-nav-drawer .el-submenu.is-active > .el-submenu__title {
+  color: var(--lv-seal, #a63a2b) !important;
+
+  .svg-icon,
+  i {
+    color: var(--lv-seal, #a63a2b) !important;
+  }
+}
+
+/* 主内容区与固定顶栏统一让出 268px（12px + 244px + 12px） */
+#app .main-container,
+#app .hideSidebar .main-container {
+  margin-left: 268px !important;
+  width: calc(100% - 268px) !important;
+  max-width: none !important;
+}
+
+#app .fixed-header,
+#app .hideSidebar .fixed-header {
+  left: 268px !important;
+  width: calc(100% - 268px) !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 顶栏胶囊对齐（补用户版侧栏样式未覆盖的两条边界）：
+ *   - 上沿与导航卡片齐平（top 12）
+ *   - 右沿留 12px（left 268 / right 12 → width calc(100% - 280px)）
+ * 外观沿用宣纸卡片规范，与左侧导航、主工作区一致。
+ * ------------------------------------------------------------------------ */
+#app .app-wrapper .fixed-header {
+  top: 12px !important;
+  left: 268px !important;
+  right: 12px !important;
+  width: calc(100% - 280px) !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+#app .app-wrapper .fixed-header .navbar,
+#app .app-wrapper .navbar.nav1,
+#app .app-wrapper .navbar.nav2,
+#app .app-wrapper .navbar.nav3 {
+  height: 56px !important;
+  min-height: 56px !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border: 1px solid var(--lv-line, #e4d7c3) !important;
+  border-radius: 16px !important;
+  background: var(--lv-paper, #fbf7f0) !important;
+  background-image: none !important;
+  box-shadow: 0 4px 16px rgba(43, 33, 24, 0.05) !important;
+}
+
+#app .app-wrapper .app-main {
+  margin: 80px 12px 12px 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+
+/* 解除侧栏菜单标题文字宽度限制：确保「系统管理 / 系统监控 / 系统工具」完整显示不被截断 */
+.lv-nav-drawer .el-submenu__title span,
+.lv-nav-drawer .el-menu-item span {
+  overflow: visible !important;
+  max-width: none !important;
+  width: auto !important;
+  text-overflow: clip !important;
+  white-space: nowrap !important;
+}
+
+/* 一级/二级标题与右侧箭头留出安全间距，避免长标题与箭头重叠 */
+.lv-nav-drawer .el-submenu__title {
+  padding-right: 26px !important;
+}
+
+/* 最高法实务答复库结果列表直接完整展开，禁止单行内部滚动 */
+.lv-kb-search .el-table,
+.lv-kb-search .el-table__body-wrapper,
+.lv-kb-search .el-table__body,
+.app-main .el-table--scrollable-y .el-table__body-wrapper {
+  height: auto !important;
+  max-height: none !important;
+  overflow-y: visible !important;
+}
+
+/* 表格单元格内文字正常断行，数字/年份不折成两行 */
+.app-main .el-table td .cell {
+  word-break: normal;
+}
+.lv-kb-search .el-table td .cell,
+.lv-kb-search .el-table th .cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lv-kb-search .el-table .lv-kb-title,
+.lv-kb-search .el-table .lv-kb-snip {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+.lv-kb-search .lv-col-year .cell,
+.lv-kb-search .el-table__cell.lv-col-year .cell {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow: visible !important;
+}
+
+/* ---------------- AI 识别建档 / 回填（朱印红描边按钮） ---------------- */
+.el-button.lv-ai-btn {
+  border-color: var(--lv-seal) !important;
+  color: var(--lv-seal) !important;
+  background: transparent !important;
+}
+.el-button.lv-ai-btn:hover,
+.el-button.lv-ai-btn:focus {
+  background: rgba(163, 35, 31, 0.06) !important;
+  border-color: var(--lv-seal) !important;
+  color: var(--lv-seal) !important;
+}
+.el-button.lv-ai-btn.is-disabled,
+.el-button.lv-ai-btn.is-disabled:hover {
+  border-color: var(--lv-line-3) !important;
+  color: var(--lv-ink-4) !important;
+  background: transparent !important;
+}
+.lv-extract-dialog .el-dialog__body { padding: 14px 18px 6px; }
+.lv-extract-dialog .el-upload-dragger { padding: 18px 12px; background: var(--lv-surface); border-color: var(--lv-line-2); }
+.lv-extract-dialog .el-upload-dragger:hover { border-color: var(--lv-seal); }
+.lv-extract-dialog .el-form-item { margin-bottom: 10px; }
+.lv-extract-dialog .lv-dense-table td { padding: 4px 0; }

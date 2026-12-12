@@ -1,0 +1,1248 @@
+{
+  "version": "2026.2",
+  "note": "2026.2：江西省按官方口径核验（社平6397、最低工资2000、工伤两项补助月数、本人工资基数）；其余省份仍为参考值，待逐省核验。",
+  "default_region": "江西省",
+  "arbitration_limit_days": 365,
+  "case_type_limits": {
+    "labor_arbitration": {
+      "label": "劳动纠纷（劳动仲裁）",
+      "short": "劳动纠纷",
+      "years": 1,
+      "basis": "《劳动争议调解仲裁法》第27条，仲裁时效1年"
+    },
+    "gongshang": {
+      "label": "工伤（工伤认定/工伤赔偿）",
+      "short": "工伤",
+      "years": 1,
+      "basis": "《工伤保险条例》第17条，单位30日、个人1年"
+    }
+  },
+  "calc": {
+    "wage_cap_multiple": 3,
+    "tenure_rounding": "满6个月按1年计，不满6个月按0.5年计",
+    "double_wage_max_months": 11,
+    "n_plus_one": true,
+    "illegal_termination": "2N"
+  },
+  "regions": [
+    {
+      "code": "110000",
+      "name": "北京市",
+      "short": "北京",
+      "social_avg_wage": 11761,
+      "min_wage": 2420,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《北京市工伤保险条例实施办法》"
+    },
+    {
+      "code": "120000",
+      "name": "天津市",
+      "short": "天津",
+      "social_avg_wage": 9000,
+      "min_wage": 2320,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《天津市工伤保险若干规定》"
+    },
+    {
+      "code": "130000",
+      "name": "河北省",
+      "short": "河北",
+      "social_avg_wage": 7500,
+      "min_wage": 2200,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《河北省工伤保险实施办法》"
+    },
+    {
+      "code": "140000",
+      "name": "山西省",
+      "short": "山西",
+      "social_avg_wage": 7200,
+      "min_wage": 1980,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《山西省工伤保险条例实施办法》"
+    },
+    {
+      "code": "150000",
+      "name": "内蒙古自治区",
+      "short": "内蒙古",
+      "social_avg_wage": 8000,
+      "min_wage": 1980,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《内蒙古自治区工伤保险条例实施办法》"
+    },
+    {
+      "code": "210000",
+      "name": "辽宁省",
+      "short": "辽宁",
+      "social_avg_wage": 7800,
+      "min_wage": 2100,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《辽宁省工伤保险实施办法》"
+    },
+    {
+      "code": "220000",
+      "name": "吉林省",
+      "short": "吉林",
+      "social_avg_wage": 7300,
+      "min_wage": 2000,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《吉林省工伤保险条例实施办法》"
+    },
+    {
+      "code": "230000",
+      "name": "黑龙江省",
+      "short": "黑龙江",
+      "social_avg_wage": 7000,
+      "min_wage": 1860,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《黑龙江省工伤保险条例实施办法》"
+    },
+    {
+      "code": "310000",
+      "name": "上海市",
+      "short": "上海",
+      "social_avg_wage": 12183,
+      "min_wage": 2690,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《上海市工伤保险实施办法》"
+    },
+    {
+      "code": "320000",
+      "name": "江苏省",
+      "short": "江苏",
+      "social_avg_wage": 8600,
+      "min_wage": 2490,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 20,
+        "6": 16,
+        "7": 12,
+        "8": 8,
+        "9": 4,
+        "10": 2
+      },
+      "employment_subsidy_months": {
+        "5": 10,
+        "6": 8,
+        "7": 7,
+        "8": 6,
+        "9": 5,
+        "10": 4
+      },
+      "lump_sum": true,
+      "basis": "《江苏省实施〈工伤保险条例〉办法》"
+    },
+    {
+      "code": "330000",
+      "name": "浙江省",
+      "short": "浙江",
+      "social_avg_wage": 9000,
+      "min_wage": 2490,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《浙江省工伤保险条例》"
+    },
+    {
+      "code": "340000",
+      "name": "安徽省",
+      "short": "安徽",
+      "social_avg_wage": 7700,
+      "min_wage": 2060,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《安徽省实施〈工伤保险条例〉办法》"
+    },
+    {
+      "code": "350000",
+      "name": "福建省",
+      "short": "福建",
+      "social_avg_wage": 8100,
+      "min_wage": 2030,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《福建省实施〈工伤保险条例〉办法》"
+    },
+    {
+      "code": "360000",
+      "name": "江西省",
+      "short": "江西",
+      "social_avg_wage": 6397,
+      "min_wage": 2000,
+      "effective_year": 2024,
+      "verified": true,
+      "verify_note": "2024年度全省全口径城镇单位就业人员月平均工资 6397 元（赣人社字〔2024〕175号，工伤保险使用）；最低工资一类区域 2000 元/月（赣府厅字〔2024〕8号，2024-04-01 起）。",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "worker_wage",
+      "medical_subsidy_months": {
+        "5": 21,
+        "6": 18,
+        "7": 14,
+        "8": 11,
+        "9": 8,
+        "10": 5
+      },
+      "employment_subsidy_months": {
+        "5": 32,
+        "6": 28,
+        "7": 18,
+        "8": 13,
+        "9": 9,
+        "10": 6
+      },
+      "lump_sum": true,
+      "basis": "《江西省实施〈工伤保险条例〉办法》（2023年省政府令第261号修订）第二十二条；赣人社字〔2024〕175号；赣府厅字〔2024〕8号",
+      "source_url": "https://jiangxi.chinatax.gov.cn/art/2024/7/4/art_31884_21262.html",
+      "sources": [
+        "https://jiangxi.chinatax.gov.cn/art/2024/7/4/art_31884_21262.html",
+        "https://www.jiangxi.gov.cn/jxsrmzf/2024ndlqzd1244q/pc/content/content_1873552648902127616.html",
+        "http://www.jiangxi.gov.cn/art/2023/9/12/art_4975_4603413.html"
+      ],
+      "local_notes": "一次性工伤医疗补助金：5级21、6级18、7级14、8级11、9级8、10级5个月本人工资；一次性伤残就业补助金：5级32、6级28、7级18、8级13、9级9、10级6个月本人工资。距法定退休年龄不足5年的，就业补助金按10%/20%/40%/60%/80%递减；职业病医疗补助金增发30%。"
+    },
+    {
+      "code": "370000",
+      "name": "山东省",
+      "short": "山东",
+      "social_avg_wage": 8000,
+      "min_wage": 2200,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《山东省贯彻〈工伤保险条例〉实施办法》"
+    },
+    {
+      "code": "410000",
+      "name": "河南省",
+      "short": "河南",
+      "social_avg_wage": 7000,
+      "min_wage": 2100,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《河南省工伤保险条例》"
+    },
+    {
+      "code": "420000",
+      "name": "湖北省",
+      "short": "湖北",
+      "social_avg_wage": 7800,
+      "min_wage": 2210,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《湖北省工伤保险实施办法》"
+    },
+    {
+      "code": "430000",
+      "name": "湖南省",
+      "short": "湖南",
+      "social_avg_wage": 7400,
+      "min_wage": 2100,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《湖南省实施〈工伤保险条例〉办法》"
+    },
+    {
+      "code": "440000",
+      "name": "广东省",
+      "short": "广东",
+      "social_avg_wage": 9500,
+      "min_wage": 2360,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《广东省工伤保险条例》"
+    },
+    {
+      "code": "450000",
+      "name": "广西壮族自治区",
+      "short": "广西",
+      "social_avg_wage": 7000,
+      "min_wage": 1990,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《广西壮族自治区实施〈工伤保险条例〉办法》"
+    },
+    {
+      "code": "460000",
+      "name": "海南省",
+      "short": "海南",
+      "social_avg_wage": 7900,
+      "min_wage": 2010,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《海南省工伤保险实施办法》"
+    },
+    {
+      "code": "500000",
+      "name": "重庆市",
+      "short": "重庆",
+      "social_avg_wage": 8500,
+      "min_wage": 2100,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《重庆市工伤保险实施办法》"
+    },
+    {
+      "code": "510000",
+      "name": "四川省",
+      "short": "四川",
+      "social_avg_wage": 8000,
+      "min_wage": 2100,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《四川省工伤保险条例》"
+    },
+    {
+      "code": "520000",
+      "name": "贵州省",
+      "short": "贵州",
+      "social_avg_wage": 7300,
+      "min_wage": 1950,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《贵州省工伤保险条例》"
+    },
+    {
+      "code": "530000",
+      "name": "云南省",
+      "short": "云南",
+      "social_avg_wage": 7500,
+      "min_wage": 1990,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《云南省实施〈工伤保险条例〉办法》"
+    },
+    {
+      "code": "540000",
+      "name": "西藏自治区",
+      "short": "西藏",
+      "social_avg_wage": 11000,
+      "min_wage": 2100,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《西藏自治区实施〈工伤保险条例〉办法》"
+    },
+    {
+      "code": "610000",
+      "name": "陕西省",
+      "short": "陕西",
+      "social_avg_wage": 7800,
+      "min_wage": 2160,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《陕西省实施〈工伤保险条例〉办法》"
+    },
+    {
+      "code": "620000",
+      "name": "甘肃省",
+      "short": "甘肃",
+      "social_avg_wage": 7200,
+      "min_wage": 2020,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《甘肃省工伤保险实施办法》"
+    },
+    {
+      "code": "630000",
+      "name": "青海省",
+      "short": "青海",
+      "social_avg_wage": 8200,
+      "min_wage": 1880,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《青海省实施〈工伤保险条例〉办法》"
+    },
+    {
+      "code": "640000",
+      "name": "宁夏回族自治区",
+      "short": "宁夏",
+      "social_avg_wage": 7600,
+      "min_wage": 2050,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《宁夏回族自治区实施〈工伤保险条例〉办法》"
+    },
+    {
+      "code": "650000",
+      "name": "新疆维吾尔自治区",
+      "short": "新疆",
+      "social_avg_wage": 8000,
+      "min_wage": 1900,
+      "effective_year": 2024,
+      "verified": false,
+      "verify_note": "社平工资、最低工资及两项一次性补助金月数为示例参考值，请以当地人社部门最新公布口径核验",
+      "base_caliber": "worker_wage",
+      "subsidy_base": "social_avg_wage",
+      "medical_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "employment_subsidy_months": {
+        "5": 18,
+        "6": 15,
+        "7": 12,
+        "8": 9,
+        "9": 6,
+        "10": 3
+      },
+      "lump_sum": true,
+      "basis": "《新疆维吾尔自治区实施〈工伤保险条例〉办法》"
+    }
+  ],
+  "evidence_kinds": [
+    "书证",
+    "物证",
+    "视听资料",
+    "电子数据",
+    "证人证言",
+    "鉴定意见",
+    "勘验笔录",
+    "当事人陈述"
+  ],
+  "evidence_original": [
+    "原件",
+    "复印件",
+    "原件核对无异",
+    "电子原件"
+  ],
+  "evidence_sides": [
+    {
+      "value": "our",
+      "label": "我方证据"
+    },
+    {
+      "value": "other",
+      "label": "对方证据"
+    }
+  ],
+  "timeline_kinds": [
+    "工伤事故",
+    "认定鉴定",
+    "医疗救治",
+    "解除劳动关系",
+    "仲裁诉讼",
+    "沟通协商",
+    "工资发放",
+    "资金往来",
+    "其他"
+  ],
+  "gap_rules": {
+    "gongshang": {
+      "required": [
+        {
+          "key": "injury_decision",
+          "label": "工伤认定决定书",
+          "severity": "high",
+          "keywords": [
+            "工伤认定",
+            "认定决定"
+          ],
+          "advice": "人社局作出的《认定工伤决定书》是主张工伤保险待遇的前提；注意60日行政复议、6个月行政诉讼期限。"
+        },
+        {
+          "key": "capacity_appraisal",
+          "label": "劳动能力鉴定结论书",
+          "severity": "high",
+          "keywords": [
+            "鉴定结论",
+            "劳动能力鉴定",
+            "伤残等级"
+          ],
+          "advice": "伤情相对稳定后申请劳动能力鉴定；对结论不服可在收到之日起15日内申请再次鉴定。"
+        },
+        {
+          "key": "relationship",
+          "label": "劳动关系证明材料",
+          "severity": "high",
+          "keywords": [
+            "劳动合同",
+            "劳动关系",
+            "工牌",
+            "考勤",
+            "社保缴费",
+            "工作证"
+          ],
+          "advice": "未签书面合同的，用工资流水、考勤记录、工作微信、工牌、社保缴费记录等证明事实劳动关系。"
+        },
+        {
+          "key": "medical_bills",
+          "label": "医疗费票据及费用清单",
+          "severity": "medium",
+          "keywords": [
+            "医疗费",
+            "票据",
+            "发票",
+            "费用清单"
+          ],
+          "advice": "收集正规医疗票据原件、费用明细清单；非医保目录用药需说明必要性。"
+        },
+        {
+          "key": "medical_record",
+          "label": "住院病历/出院记录/诊断证明",
+          "severity": "medium",
+          "keywords": [
+            "病历",
+            "出院记录",
+            "诊断证明",
+            "住院"
+          ],
+          "advice": "调取完整住院病历、出院记录、诊断证明，用于证明伤情、住院天数与护理需要。"
+        },
+        {
+          "key": "wage_records",
+          "label": "工资发放记录（银行流水）",
+          "severity": "medium",
+          "keywords": [
+            "工资",
+            "流水",
+            "银行",
+            "发放"
+          ],
+          "advice": "打印受伤前12个月工资银行流水并加盖银行章，用于计算本人工资基数。"
+        },
+        {
+          "key": "insurance_record",
+          "label": "工伤保险参保缴费记录",
+          "severity": "medium",
+          "keywords": [
+            "参保",
+            "缴费",
+            "社保",
+            "工伤保险"
+          ],
+          "advice": "调取参保缴费明细；未参保的，全部工伤保险待遇由用人单位承担。"
+        },
+        {
+          "key": "stop_work",
+          "label": "停工留薪期确认材料",
+          "severity": "low",
+          "keywords": [
+            "停工留薪",
+            "休假",
+            "病假"
+          ],
+          "advice": "以医疗机构出具的休假证明或劳动能力鉴定委员会确认的停工留薪期为准。"
+        },
+        {
+          "key": "termination",
+          "label": "解除/终止劳动关系证明",
+          "severity": "medium",
+          "keywords": [
+            "解除",
+            "终止",
+            "离职",
+            "辞退"
+          ],
+          "advice": "主张一次性工伤医疗补助金、一次性伤残就业补助金的，需证明劳动关系已解除或终止。"
+        }
+      ]
+    },
+    "labor": {
+      "required": [
+        {
+          "key": "contract",
+          "label": "书面劳动合同",
+          "severity": "high",
+          "keywords": [
+            "劳动合同",
+            "聘用合同"
+          ],
+          "advice": "未签书面合同的，可主张二倍工资差额（最多11个月），注意1年仲裁时效。"
+        },
+        {
+          "key": "wage_records",
+          "label": "工资发放记录（银行流水）",
+          "severity": "high",
+          "keywords": [
+            "工资",
+            "流水",
+            "银行",
+            "发放"
+          ],
+          "advice": "打印近12个月工资流水，主张拖欠工资、加班费、经济补偿的计算基数均以此为基础。"
+        },
+        {
+          "key": "attendance",
+          "label": "考勤记录/加班证据",
+          "severity": "medium",
+          "keywords": [
+            "考勤",
+            "打卡",
+            "加班",
+            "排班"
+          ],
+          "advice": "加班费主张需证明加班事实；考勤记录由单位掌握的可申请法院调取。"
+        },
+        {
+          "key": "termination_notice",
+          "label": "解除/终止劳动合同通知书",
+          "severity": "high",
+          "keywords": [
+            "解除通知",
+            "辞退",
+            "解除劳动",
+            "离职证明"
+          ],
+          "advice": "违法解除主张2N赔偿金，需固定解除通知、聊天记录、录音等解除事实与理由。"
+        },
+        {
+          "key": "social_insurance",
+          "label": "社保缴纳记录",
+          "severity": "medium",
+          "keywords": [
+            "社保",
+            "参保",
+            "缴费"
+          ],
+          "advice": "社保未缴或未足额缴纳，可作为被迫解除并主张经济补偿的理由。"
+        },
+        {
+          "key": "annual_leave",
+          "label": "年休假未休证明",
+          "severity": "low",
+          "keywords": [
+            "年休假",
+            "年假",
+            "休假"
+          ],
+          "advice": "主张未休年休假工资的，需证明应休天数与实际休假情况。"
+        }
+      ]
+    }
+  },
+  "formal_rules": [
+    {
+      "key": "no_purpose",
+      "label": "缺证明目的",
+      "severity": "low",
+      "issue": "未填写证明目的，庭审中无法说明该证据与待证事实的关联。"
+    },
+    {
+      "key": "no_pages",
+      "label": "缺页码",
+      "severity": "low",
+      "issue": "未标注页码，装订与庭审引用不便。"
+    },
+    {
+      "key": "copy_unverified",
+      "label": "复印件未核对",
+      "severity": "medium",
+      "issue": "复印件未与原件核对，对方可能以真实性不予认可抗辩。"
+    },
+    {
+      "key": "chat_original",
+      "label": "微信/聊天记录缺原始载体",
+      "severity": "high",
+      "issue": "聊天记录截图缺少对话双方身份页与原始载体，应导出完整聊天记录并当庭出示手机原件。"
+    },
+    {
+      "key": "no_cross_exam",
+      "label": "缺质证意见",
+      "severity": "medium",
+      "issue": "未预判对方对真实性、合法性、关联性的质证意见。"
+    },
+    {
+      "key": "no_date",
+      "label": "缺证据形成时间",
+      "severity": "low",
+      "issue": "未注明证据形成或取得时间，影响时间轴与待证事实的对应。"
+    }
+  ],
+  "mask": {
+    "name_keep": 1,
+    "phone_keep_prefix": 3,
+    "phone_keep_suffix": 4,
+    "id_keep_prefix": 6,
+    "id_keep_suffix": 4,
+    "bank_keep_prefix": 4,
+    "bank_keep_suffix": 4,
+    "company_keep": 2,
+    "placeholder_style": "【{type}{n}】"
+  },
+  "exports": {
+    "arbitration_templates": [
+      {
+        "value": "standard",
+        "label": "通用标准版"
+      },
+      {
+        "value": "element",
+        "label": "要素式申请书版"
+      }
+    ]
+  }
+}

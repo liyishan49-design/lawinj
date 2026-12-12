@@ -1,0 +1,28 @@
+﻿<service>
+  <!-- __LVHENG_ROOT__ 在安装时换成实际安装目录。不要把真实密钥写进这个文件。 -->
+  <id>LVHENG_APP</id>
+  <name>LawinJ · 后端服务</name>
+  <description>LawinJ 后端（只听 127.0.0.1:18080，不对外）</description>
+  <executable>__LVHENG_ROOT__\jdk\bin\java.exe</executable>
+  <arguments>-Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai -jar "__LVHENG_ROOT__\ruoyi\ruoyi-admin\target\ruoyi-admin.jar" --server.port=18080 --server.address=127.0.0.1</arguments>
+  <workingdirectory>__LVHENG_ROOT__\ruoyi\ruoyi-admin</workingdirectory>
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>false</delayedAutoStart>
+  <depend>LVHENG_MYSQL</depend>
+  <depend>LVHENG_REDIS</depend>
+  <env name="HUOSHAN_API_KEY" value="CHANGE_ME"/>
+  <env name="LVHENG_DB_PASSWORD" value="CHANGE_ME"/>
+  <env name="LVHENG_TOKEN_SECRET" value="CHANGE_ME"/>
+  <env name="LVHENG_LICENSE_SECRET" value="CHANGE_ME"/>
+  <env name="LVHENG_DRUID_PASSWORD" value="CHANGE_ME"/>
+  <env name="LANG" value="zh_CN.UTF-8"/>
+  <logpath>__LVHENG_ROOT__\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>8</keepFiles>
+  </log>
+  <onfailure action="restart" delay="10 sec"/>
+  <resetfailure>1 hour</resetfailure>
+  <stoptimeout>45 sec</stoptimeout>
+  <killTree>true</killTree>
+</service>

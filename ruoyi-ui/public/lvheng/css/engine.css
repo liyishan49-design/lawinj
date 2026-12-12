@@ -1,0 +1,1280 @@
+/* ════════════════════════════════════════════════════════════════
+   律衡 · 规则引擎结果区
+   原 engine.css（约 118KB，旧 app.css 作用域化移植）未进入本仓库历史，
+   tools/ 与 docs/_patch/build_engine_css.js 也已不在。这里按现有主题令牌
+   （--lv-*，定义于 src/lvheng/theme.scss）重写结果区。
+   选择器一律挂在 .lv-engine 下，避免污染若依页面。
+   颜色只走 var()：浅色 / 深色由 html[data-lv-theme] 切换 --lv-*，此处不写死色值。
+   引擎脚本里的 var(--ink) / var(--high) 等短名，在 .lv-engine 上映射到 --lv-*。
+   ════════════════════════════════════════════════════════════════ */
+
+.lv-engine {
+  --paper: var(--lv-paper);
+  --surface: var(--lv-surface);
+  --surface-2: var(--lv-surface-2);
+  --surface-3: var(--lv-surface-3);
+  --ink: var(--lv-ink);
+  --ink-2: var(--lv-ink-2);
+  --ink-3: var(--lv-ink-3);
+  --ink-4: var(--lv-ink-4);
+  --line: var(--lv-line);
+  --line-2: var(--lv-line-2);
+  --line-3: var(--lv-line-3);
+  --seal: var(--lv-seal);
+  --seal-dark: var(--lv-seal-dark);
+  --seal-soft: var(--lv-seal-soft);
+  --seal-line: var(--lv-seal-line);
+  --high: var(--lv-high);
+  --high-bg: var(--lv-high-bg);
+  --mid: var(--lv-mid);
+  --mid-bg: var(--lv-mid-bg);
+  --low: var(--lv-low);
+  --low-bg: var(--lv-low-bg);
+  --pass: var(--lv-pass);
+  --pass-bg: var(--lv-pass-bg);
+  --blue: var(--lv-blue);
+  --blue-soft: var(--lv-blue-soft);
+  --shadow-xs: var(--lv-shadow-xs);
+  --shadow-sm: var(--lv-shadow-sm);
+  --shadow-md: var(--lv-shadow-md);
+
+  font-family: var(--lv-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.lv-engine,
+.lv-engine *,
+.lv-engine *::before,
+.lv-engine *::after {
+  box-sizing: border-box;
+}
+
+.lv-engine.lv-dock {
+  position: static;
+  height: 0;
+  overflow: visible;
+}
+
+.lv-engine .hidden { display: none !important; }
+
+.lv-result-host { min-height: 120px; }
+.lv-result-host:empty { display: none; }
+
+/* ── 通用文字 / 按钮 ── */
+
+.lv-engine .hint,
+.lv-engine .empty-tip {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-3);
+}
+
+.lv-engine .empty-tip b { color: var(--ink-2); font-weight: 600; }
+
+.lv-engine .link-btn,
+.lv-engine .btn-secondary,
+.lv-engine .btn-primary,
+.lv-engine .copy-mini {
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+.lv-engine .link-btn,
+.lv-engine .copy-mini {
+  border: 1px dashed var(--line-3);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+.lv-engine .link-btn:hover,
+.lv-engine .copy-mini:hover {
+  border-color: var(--seal);
+  color: var(--seal);
+}
+
+.lv-engine .btn-primary,
+.lv-engine .btn-secondary {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  padding: 6px 14px;
+}
+
+.lv-engine .btn-primary {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: var(--lv-on-dark);
+}
+
+.lv-engine .btn-primary:hover { background: var(--seal-dark); border-color: var(--seal-dark); }
+
+.lv-engine .more-wrap { margin-top: 14px; text-align: center; }
+.lv-engine .more-wrap .link-btn { padding: 8px 16px; }
+
+.lv-engine mark,
+.lv-engine .doc-hit,
+.lv-engine .hl,
+.lv-engine .mk {
+  background: color-mix(in srgb, var(--mid) 28%, transparent);
+  color: var(--ink);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.lv-engine .mk.high { background: color-mix(in srgb, var(--high) 32%, transparent); }
+.lv-engine .mk.mid { background: color-mix(in srgb, var(--mid) 32%, transparent); }
+.lv-engine .mk.low { background: color-mix(in srgb, var(--low) 22%, transparent); }
+
+/* ── 评分条 ── */
+
+.lv-engine .verdict {
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--seal);
+  border-radius: var(--lv-r-md, 12px);
+  box-shadow: var(--shadow-xs);
+}
+
+.lv-engine .verdict-score {
+  flex: 0 0 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding-right: 8px;
+  border-right: 1px solid var(--line-2);
+}
+
+.lv-engine .score-num {
+  font-family: var(--lv-serif);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.lv-engine .score-num small {
+  font-family: var(--lv-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-4);
+  margin-left: 2px;
+}
+
+.lv-engine .score-label {
+  font-size: 12px;
+  color: var(--ink-4);
+  letter-spacing: .04em;
+}
+
+.lv-engine .score-level {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.lv-engine .verdict-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lv-engine .verdict-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.lv-engine .verdict-desc { font-size: 12.5px; color: var(--ink-3); line-height: 1.7; }
+
+.lv-engine .stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lv-engine .stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.lv-engine .stat b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.lv-engine .stat.s-high,
+.lv-engine .s-high { color: var(--high); }
+.lv-engine .stat.s-mid,
+.lv-engine .s-mid { color: var(--mid); }
+.lv-engine .stat.s-low,
+.lv-engine .s-low { color: var(--low); }
+.lv-engine .stat.s-miss,
+.lv-engine .s-miss { color: var(--seal); }
+.lv-engine .stat.s-pass,
+.lv-engine .s-pass { color: var(--pass); }
+
+.lv-engine .stat.s-high b { color: var(--high); }
+.lv-engine .stat.s-mid b { color: var(--mid); }
+.lv-engine .stat.s-low b { color: var(--low); }
+.lv-engine .stat.s-miss b { color: var(--seal); }
+.lv-engine .stat.s-pass b { color: var(--pass); }
+
+/* ── 标签页 ── */
+
+.lv-engine .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.lv-engine .tab {
+  appearance: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+}
+
+.lv-engine .tab .n {
+  display: inline-flex;
+  min-width: 16px;
+  justify-content: center;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--ink-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lv-engine .tab.is-active {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--seal);
+  font-weight: 600;
+  position: relative;
+  top: 1px;
+}
+
+.lv-engine .tab.is-active .n { background: var(--seal-soft); color: var(--seal); }
+.lv-engine .tab-ai.is-active { color: var(--seal); }
+
+.lv-engine .tab-body {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: none;
+  border-radius: 0 0 var(--lv-r-md, 12px) var(--lv-r-md, 12px);
+  padding: 14px 16px 16px;
+}
+
+.lv-engine .tab-panel { min-width: 0; }
+
+/* ── 风险卡 ── */
+
+.lv-engine .risk-card {
+  margin: 0 0 12px;
+  padding: 12px 14px 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--low);
+  border-radius: var(--lv-r-sm, 8px);
+}
+
+.lv-engine .risk-card.high { border-left-color: var(--high); background: color-mix(in srgb, var(--high-bg) 65%, var(--surface)); }
+.lv-engine .risk-card.mid { border-left-color: var(--mid); background: color-mix(in srgb, var(--mid-bg) 70%, var(--surface)); }
+.lv-engine .risk-card.low { border-left-color: var(--low); }
+
+.lv-engine .rc-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lv-engine .rc-badge,
+.lv-engine .lv,
+.lv-engine .rc-tag,
+.lv-engine .cp-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.lv-engine .rc-badge,
+.lv-engine .lv.low,
+.lv-engine .risk-card.low .rc-badge {
+  color: var(--low);
+  background: var(--low-bg);
+  border-color: var(--line);
+}
+
+.lv-engine .risk-card.high .rc-badge,
+.lv-engine .lv.high {
+  color: var(--high);
+  background: var(--high-bg);
+  border-color: color-mix(in srgb, var(--high) 28%, transparent);
+}
+
+.lv-engine .risk-card.mid .rc-badge,
+.lv-engine .lv.mid {
+  color: var(--mid);
+  background: var(--mid-bg);
+  border-color: color-mix(in srgb, var(--mid) 28%, transparent);
+}
+
+.lv-engine .rc-tag {
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-color: color-mix(in srgb, var(--blue) 22%, transparent);
+}
+
+.lv-engine .rc-tag.sem { color: var(--seal); background: var(--seal-soft); border-color: var(--seal-line); }
+
+.lv-engine .rc-title {
+  flex: 1;
+  min-width: 160px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.lv-engine .rc-clause,
+.lv-engine .cp-tri-where,
+.lv-engine .cp-sim {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-4);
+}
+
+.lv-engine .rc-quote,
+.lv-engine .doc-quote,
+.lv-engine .cp-tri-ex,
+.lv-engine .cp-num-ex {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--line-3);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.7;
+  border-radius: 0 6px 6px 0;
+}
+
+.lv-engine .rc-body,
+.lv-engine .cp-tmpl-cols,
+.lv-engine .sem-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+
+.lv-engine .rc-block h4,
+.lv-engine .cp-tmpl-cols i,
+.lv-engine .cp-tri-nego i,
+.lv-engine .cp-num-adv i,
+.lv-engine .basis-label {
+  display: block;
+  margin: 0 0 4px;
+  font-style: normal;
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  font-weight: 600;
+  color: var(--ink-4);
+}
+
+.lv-engine .rc-block p,
+.lv-engine .cp-tri-adv,
+.lv-engine .cp-tri-nego,
+.lv-engine .cp-num-why,
+.lv-engine .cp-num-adv {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.lv-engine .rc-block.advice,
+.lv-engine .cp-tri-adv,
+.lv-engine .cp-num-adv,
+.lv-engine .cp-tri-nego {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--seal-soft);
+}
+
+.lv-engine .rc-basis,
+.lv-engine .basis-inline,
+.lv-engine .foot-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.lv-engine .law-chip {
+  appearance: none;
+  border: 1px solid var(--seal-line);
+  background: var(--seal-soft);
+  color: var(--seal);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.lv-engine .law-chip:hover { background: var(--surface); }
+
+/* ── 缺失条款 ── */
+
+.lv-engine .miss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lv-engine .miss-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.lv-engine .miss-item.miss { border-color: color-mix(in srgb, var(--high) 35%, var(--line)); background: var(--high-bg); }
+.lv-engine .miss-item.ok { border-color: color-mix(in srgb, var(--pass) 30%, var(--line)); background: var(--pass-bg); }
+
+.lv-engine .miss-ico {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--ink-3);
+}
+
+.lv-engine .miss-item.miss .miss-ico { color: var(--high); }
+.lv-engine .miss-item.ok .miss-ico { color: var(--pass); }
+.lv-engine .miss-name { font-weight: 600; color: var(--ink); font-size: 13.5px; }
+.lv-engine .miss-desc { font-size: 12px; color: var(--ink-3); line-height: 1.65; }
+
+/* ── 全文标注 / 修改清单 ── */
+
+.lv-engine .annotate-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.lv-engine .legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.lv-engine .annotate-doc {
+  white-space: pre-wrap;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  max-height: 640px;
+  overflow: auto;
+}
+
+.lv-engine .revise-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.lv-engine .revise-item:last-child { border-bottom: 0; }
+
+.lv-engine .revise-no {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--seal-soft);
+  color: var(--seal);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lv-engine .revise-title { font-weight: 600; color: var(--ink); font-size: 13.5px; }
+.lv-engine .revise-text { margin-top: 4px; color: var(--ink-2); font-size: 13px; line-height: 1.7; }
+.lv-engine .revise-text .copy-mini { margin-left: 6px; vertical-align: 1px; }
+
+/* ── 语义天平 ── */
+
+.lv-engine .sem-card,
+.lv-engine .sem-verdict {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.lv-engine .sem-head h4 { margin: 0; font-size: 14px; color: var(--ink); }
+.lv-engine .sem-head span { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-4); }
+.lv-engine .sem-name { font-weight: 600; color: var(--ink); }
+.lv-engine .sem-metrics { display: flex; gap: 12px; font-size: 12.5px; color: var(--ink-3); }
+.lv-engine .sem-metrics b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.lv-engine .sem-side.right { text-align: right; }
+.lv-engine .sem-side.right .sem-metrics { justify-content: flex-end; }
+
+.lv-engine .sem-scale { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.lv-engine .sem-scale-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.lv-engine .sem-fill { position: absolute; top: 0; bottom: 0; background: var(--mid); }
+.lv-engine .sem-fill.left { left: 50%; transform: translateX(-100%); }
+.lv-engine .sem-fill.right { left: 50%; }
+.lv-engine .sem-mid {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--ink-4);
+}
+.lv-engine .sem-scale-label { text-align: center; font-size: 12px; color: var(--ink-3); }
+
+.lv-engine .sem-rank { margin: 8px 0 12px; }
+.lv-engine .sem-rank-title { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.lv-engine .sem-rank-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line-2);
+  font-size: 13px;
+}
+.lv-engine .sem-rank-no { color: var(--seal); font-weight: 700; width: 16px; }
+.lv-engine .sem-rank-name { color: var(--ink); font-weight: 600; }
+.lv-engine .sem-rank-stat { margin-left: auto; color: var(--ink-4); font-size: 12px; }
+
+.lv-engine .sem-list { display: flex; flex-direction: column; gap: 8px; }
+
+/* ── 反馈条 / AI ── */
+
+.lv-engine .fb-summary,
+.lv-engine .ai-disclaimer,
+.lv-engine .ai-hint,
+.lv-engine .ai-manual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.lv-engine .ai-disclaimer {
+  border-left: 3px solid var(--seal);
+  background: var(--seal-soft);
+}
+
+.lv-engine .ai-hero,
+.lv-engine .ai-wrap,
+.lv-engine .ai-split,
+.lv-engine .ai-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lv-engine .ai-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lv-engine .ai-stream,
+.lv-engine .ai-hero-body {
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.lv-engine .ai-quota-table,
+.lv-engine .cp-batch-table,
+.lv-engine .cp-mil-table,
+.lv-engine .ev-cat-table,
+.lv-engine table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.lv-engine th,
+.lv-engine td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lv-engine th {
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* ── 合同工具结果：小结 / 谈判 / 数字 / 模板 / 条款 / 对比 ── */
+
+.lv-engine .cd-sum {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--seal);
+  border-radius: var(--lv-r-md, 12px);
+}
+
+.lv-engine .cd-sum-score {
+  flex: none;
+  min-width: 84px;
+  text-align: center;
+}
+
+.lv-engine .cd-sum-score b {
+  font-family: var(--lv-serif);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--seal);
+  font-variant-numeric: tabular-nums;
+}
+
+.lv-engine .cd-sum-score small { font-size: 12px; color: var(--ink-4); }
+.lv-engine .cd-sum-score i {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.lv-engine .cd-sum-body { flex: 1; min-width: 0; }
+.lv-engine .cd-sum-title { font-weight: 600; color: var(--ink); font-size: 14px; }
+.lv-engine .cd-sum-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+.lv-engine .cd-sum-meta { color: var(--ink-4); }
+
+.lv-engine .panel,
+.lv-engine .cd-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--lv-r-md, 12px);
+  overflow: hidden;
+}
+
+.lv-engine .panel-head,
+.lv-engine .cd-pad { padding: 12px 14px; }
+.lv-engine .panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--line-2);
+  background: var(--surface-2);
+}
+.lv-engine .panel-title { font-weight: 600; color: var(--ink); }
+.lv-engine .panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line-2);
+}
+
+.lv-engine .cd-input,
+.lv-engine .cd-drop,
+.lv-engine .imp-drop {
+  border: 1px dashed var(--line-3);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink-3);
+  padding: 16px;
+  text-align: center;
+}
+
+.lv-engine .cd-info,
+.lv-engine .cd-share-note,
+.lv-engine .cd-mil-foot,
+.lv-engine .imp-note,
+.lv-engine .imp-warn {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  line-height: 1.7;
+}
+
+.lv-engine .cp-filter,
+.lv-engine .cp-lib-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lv-engine .cp-chip-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.lv-engine .cp-chip-btn b { font-variant-numeric: tabular-nums; margin-left: 2px; }
+.lv-engine .cp-chip-btn.is-on {
+  border-color: var(--seal-line);
+  background: var(--seal-soft);
+  color: var(--seal);
+  font-weight: 600;
+}
+
+.lv-engine .cp-sec { margin: 0 0 14px; }
+.lv-engine .cp-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.lv-engine .cp-sec-head em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+}
+.lv-engine .cp-sec-hint { font-weight: 400; color: var(--ink-4); font-size: 12px; }
+.lv-engine .cp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-4);
+  flex: none;
+}
+.lv-engine .cp-dot.must { background: var(--high); }
+.lv-engine .cp-dot.nego { background: var(--mid); }
+.lv-engine .cp-dot.accept { background: var(--pass); }
+
+.lv-engine .cp-tri,
+.lv-engine .cp-num,
+.lv-engine .cp-tmpl,
+.lv-engine .cp-variant,
+.lv-engine .cp-diff-item {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.lv-engine .cp-tri { border-left: 3px solid var(--mid); }
+.lv-engine .cp-tri[data-bucket="must"] { border-left-color: var(--high); }
+.lv-engine .cp-tri[data-bucket="accept"] { border-left-color: var(--pass); }
+.lv-engine .cp-tri-head,
+.lv-engine .cp-num-head,
+.lv-engine .cp-tmpl-head,
+.lv-engine .cp-variant-head,
+.lv-engine .cp-diff-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lv-engine .cp-tri-head b,
+.lv-engine .cp-num-head b,
+.lv-engine .cp-tmpl-head b { color: var(--ink); font-size: 13.5px; }
+
+.lv-engine .cp-tag.miss { color: var(--high); background: var(--high-bg); }
+.lv-engine .cp-tag.extra { color: var(--blue); background: var(--blue-soft); }
+.lv-engine .cp-tag.changed { color: var(--mid); background: var(--mid-bg); }
+.lv-engine .cp-tag.same { color: var(--pass); background: var(--pass-bg); }
+
+.lv-engine .cp-tmpl-cols { margin-top: 8px; }
+.lv-engine .cp-tmpl-cols > div {
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+}
+.lv-engine .cp-none { color: var(--ink-4); }
+.lv-engine .cp-variant-body,
+.lv-engine .cp-diff-body {
+  margin-top: 6px;
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.lv-engine .cp-variant-ops { display: flex; gap: 8px; margin-top: 8px; }
+.lv-engine .cp-variant-side { margin-left: auto; font-size: 12px; color: var(--ink-4); }
+.lv-engine .cp-up { color: var(--pass); }
+.lv-engine .cp-down { color: var(--high); }
+.lv-engine .cp-two,
+.lv-engine .cp-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lv-engine .doc-ins { background: var(--pass-bg); color: var(--pass); }
+.lv-engine .doc-del { background: var(--high-bg); color: var(--high); text-decoration: line-through; }
+.lv-engine .field-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-3); }
+.lv-engine .mini-input,
+.lv-engine .field-inline select,
+.lv-engine .field-inline input,
+.lv-engine .doc-input {
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+/* ── 文书撰写：表单 / 模板项 / 纸面 ── */
+
+.lv-engine .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+}
+
+.lv-engine .field { min-width: 0; }
+.lv-engine .field.wide { grid-column: 1 / -1; }
+.lv-engine .field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.lv-engine .field em { color: var(--seal); font-style: normal; margin-left: 2px; }
+.lv-engine .field input,
+.lv-engine .field textarea,
+.lv-engine .field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+}
+.lv-engine .field textarea { min-height: 84px; resize: vertical; line-height: 1.65; }
+.lv-engine .field input:focus,
+.lv-engine .field textarea:focus,
+.lv-engine .field select:focus {
+  outline: none;
+  border-color: var(--seal);
+  box-shadow: 0 0 0 3px var(--seal-line);
+}
+
+.lv-engine .tpl-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.lv-engine .tpl-item b { font-weight: 500; font-size: 13.5px; }
+.lv-engine .tpl-item i { font-style: normal; font-size: 11px; color: var(--ink-4); line-height: 1.5; }
+.lv-engine .tpl-item:hover { background: var(--surface-2); }
+.lv-engine .tpl-item.is-active {
+  background: var(--seal-soft);
+  border-color: var(--seal-line);
+  box-shadow: inset 0 0 0 1px var(--seal-line);
+}
+.lv-engine .tpl-item.is-active b { color: var(--seal); font-weight: 600; }
+
+.lv-engine .doc-preview { white-space: pre-wrap; }
+.lv-engine .doc-title,
+.lv-engine .doc-h1 {
+  font-family: var(--lv-serif);
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 18px;
+  white-space: normal;
+}
+.lv-engine .doc-h2 { font-size: 16px; margin: 16px 0 8px; color: var(--ink); }
+.lv-engine .doc-h3 { font-size: 14px; margin: 12px 0 6px; color: var(--ink-2); }
+.lv-engine .doc-p,
+.lv-engine .doc-note,
+.lv-engine .doc-sub,
+.lv-engine .doc-t { color: var(--ink-2); }
+.lv-engine .doc-foot { color: var(--ink-4); font-size: 12px; }
+.lv-engine .char-count { font-variant-numeric: tabular-nums; color: var(--ink-4); font-size: 12px; }
+
+/* ── 案例 / 类案 ── */
+
+.lv-engine .case-facts,
+.lv-engine .ev-list,
+.lv-engine .cls-panel,
+.lv-engine .strategy-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lv-engine .fact,
+.lv-engine .ev-row,
+.lv-engine .el-item,
+.lv-engine .tl-row,
+.lv-engine .cls-preset,
+.lv-engine .cls-rule,
+.lv-engine .cl-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.lv-engine .fact-label,
+.lv-engine .el-name,
+.lv-engine .cls-evi-name,
+.lv-engine .cls-rule-name,
+.lv-engine .cl-item-name { font-weight: 600; color: var(--ink); }
+.lv-engine .fact-value,
+.lv-engine .fact-note,
+.lv-engine .el-desc,
+.lv-engine .el-body,
+.lv-engine .cls-rule-note,
+.lv-engine .cl-item-why,
+.lv-engine .cl-item-advice { color: var(--ink-2); font-size: 13px; line-height: 1.7; }
+.lv-engine .tl-date,
+.lv-engine .tl-days { font-variant-numeric: tabular-nums; color: var(--ink-3); font-size: 12px; }
+.lv-engine .focus-tag,
+.lv-engine .cls-stat,
+.lv-engine .rc-badge { vertical-align: middle; }
+
+.lv-engine .cls-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--seal);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.lv-engine .cls-hero-kicker { font-size: 11px; letter-spacing: .12em; color: var(--ink-4); }
+.lv-engine .cls-hero-title { font-family: var(--lv-serif); font-size: 18px; color: var(--ink); margin-top: 4px; }
+.lv-engine .cls-hero-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.lv-engine .cls-facets,
+.lv-engine .cls-presets,
+.lv-engine .cls-rules,
+.lv-engine .cls-evis,
+.lv-engine .cl-items,
+.lv-engine .cl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lv-engine .cls-btn.is-on,
+.lv-engine .is-on { outline: none; }
+
+.lv-engine .cl-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.lv-engine .cl-card-head,
+.lv-engine .cl-redline-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line-2);
+  font-weight: 600;
+  color: var(--ink);
+}
+.lv-engine .cl-card-body,
+.lv-engine .cl-redline-preview { padding: 12px; }
+.lv-engine .cl-count { margin-left: auto; color: var(--ink-4); font-weight: 500; font-size: 12px; }
+.lv-engine .cl-summary { font-size: 13px; color: var(--ink-2); }
+.lv-engine .cl-none { color: var(--ink-4); font-size: 12.5px; }
+
+.lv-engine .ev-cat-wrap { overflow: auto; }
+.lv-engine .ev-check { accent-color: var(--seal); }
+.lv-engine .ev-counter { font-size: 12.5px; color: var(--ink-3); }
+.lv-engine .first-tip,
+.lv-engine .cls-note-tip,
+.lv-engine .ev-counter-tip { font-size: 12px; color: var(--ink-4); }
+
+.lv-engine .imp-res,
+.lv-engine .imp-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.lv-engine .imp-stat,
+.lv-engine .imp-tag,
+.lv-engine .imp-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.lv-engine .imp-error { color: var(--high); }
+.lv-engine .imp-preview,
+.lv-engine .imp-file {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  font-size: 13px;
+  color: var(--ink-2);
+  max-height: 280px;
+  overflow: auto;
+}
+.lv-engine .imp-loading { color: var(--ink-3); }
+
+/* ── 弹窗 / 提示（挂在 #lvEngineDock） ── */
+
+.lv-engine .modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lv-engine .modal-mask {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.lv-engine .modal-box {
+  position: relative;
+  z-index: 1;
+  width: min(640px, 100%);
+  max-height: min(78vh, 760px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.lv-engine .modal-head,
+.lv-engine .modal-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--surface-2);
+}
+.lv-engine .modal-head { border-bottom: 1px solid var(--line); }
+.lv-engine .modal-foot {
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-4);
+  flex-wrap: wrap;
+}
+.lv-engine .modal-head h3 { margin: 0; flex: 1; font-size: 15px; color: var(--ink); }
+.lv-engine .modal-x {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+.lv-engine .modal-x:hover { color: var(--seal); }
+.lv-engine .modal-body { padding: 16px 18px; overflow: auto; }
+.lv-engine .modal-foot a { color: var(--seal); text-decoration: none; }
+.lv-engine .modal-foot a:hover { text-decoration: underline; }
+
+.lv-engine .law-title { font-family: var(--lv-serif); font-size: 18px; color: var(--ink); }
+.lv-engine .law-official,
+.lv-engine .law-kind { font-size: 12px; color: var(--ink-4); margin-top: 4px; }
+.lv-engine .law-full {
+  margin-top: 12px;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink-2);
+}
+.lv-engine .st {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.lv-engine .st.ok { color: var(--pass); background: var(--pass-bg); }
+.lv-engine .st.warn { color: var(--mid); background: var(--mid-bg); }
+
+.lv-engine .toast-wrap {
+  position: fixed;
+  z-index: 3100 !important;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.lv-engine .toast {
+  pointer-events: auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 13px;
+  box-shadow: var(--shadow-md);
+}
+.lv-engine .toast.is-out { opacity: 0; transition: opacity .25s; }
+
+@media (max-width: 860px) {
+  .lv-engine .verdict,
+  .lv-engine .cd-sum,
+  .lv-engine .rc-body,
+  .lv-engine .cp-tmpl-cols,
+  .lv-engine .sem-cols,
+  .lv-engine .cp-two,
+  .lv-engine .cp-col,
+  .lv-engine .form-grid,
+  .lv-engine .miss-grid {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+  .lv-engine .verdict-score { border-right: 0; border-bottom: 1px solid var(--line-2); padding-bottom: 8px; flex-basis: auto; }
+  .lv-engine .field.wide { grid-column: auto; }
+}
+
+/* 风险点「忽略/批注」 */
+.lv-engine .risk-card.is-ignored { opacity: .45; }
+.lv-engine .risk-card.is-ignored .rc-title { text-decoration: line-through; }
+.lv-engine .rc-actions { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.lv-engine .rc-actions .link-btn { padding: 0; font-size: 12px; }
+.lv-engine .rc-ann-note { font-size: 12px; color: var(--ink-3); flex: 1; }

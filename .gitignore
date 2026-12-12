@@ -1,0 +1,57 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.idea/
+.classpath
+.project
+.settings/
+.mvn/wrapper/maven-wrapper.jar
+
+# Node / Vue
+node_modules/
+dist/
+dist-ssr/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# Logs
+logs/
+*.log
+nohup.out
+
+# Secrets and local env
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+**/secrets.ini
+**/config/secrets.ini
+**/secrets.env
+**/db.ini
+**/mysql-root.cnf
+**/mysql-app.cnf
+tools/installer/output/
+tools/installer/staging/
+tools/.token
+tools/_tok.txt
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+
+# Local runtime / packages
+*.pid

@@ -1,0 +1,1 @@
+Copied last so AfterInstall runs only after every other installer file is in place.

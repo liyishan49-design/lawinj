@@ -1,0 +1,11 @@
+# 示例。不要把填了真口令的 db.ini 提交进 git，也不要放进安装包。
+# 安装程序会在 %ProgramData%\Lvheng\db.ini 生成本机口令，install-services.ps1 先读那里。
+# 只有在不跑安装程序、自己抄这份文件时，才把 CHANGE_ME 换成自己的值。
+root_auth=password
+root_password=CHANGE_ME
+app_user=lvheng
+app_password=CHANGE_ME
+db_name=lvheng
+# 默认 3306 / 6379。安装时若被占用，会改成空闲端口并写进真正的 db.ini。
+mysql_port=3306
+redis_port=6379

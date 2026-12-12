@@ -1,0 +1,4 @@
+# PowerShell 5.1 reads a BOM-less script as the system ANSI code page (GBK on Chinese Windows).
+# tools/check-ps1-bom.py fails when a .ps1 has no UTF-8 BOM.
+# Do not set working-tree-encoding=UTF-8 or *.ps1 text here: Git would rewrite
+# line endings and can drop the BOM the checker is there to protect.

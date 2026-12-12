@@ -1,0 +1,281 @@
+/**
+ * 律衡 · 合同工具页共用样式（谈判清单 / 数字校验 / 模板比对 / 条款库 /
+ * 版本对比 / 批量审查 / 写入台账 七个页面共享）
+ *
+ * 只在页面 <style lang="scss"> 里 @import 一次即可，类名统一 lv-tool- / lv-cbar-
+ * 前缀，避免与 theme.scss 的 lv-* 以及引擎 engine.css 的 cd-* / cp-* 撞车。
+ */
+
+/* ───────── 顶部「当前合同」条 ───────── */
+
+.lv-cbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  background: var(--lv-surface, #fff);
+  border: 1px solid var(--lv-line, #e8e2d9);
+  border-left: 3px solid var(--lv-seal, #a3231f);
+  border-radius: 3px;
+}
+
+.lv-cbar-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 240px;
+  flex: 1;
+}
+
+.lv-cbar-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--lv-ink-4, #8b8178);
+}
+
+.lv-cbar-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lv-ink, #2a2622);
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lv-cbar-name.is-empty {
+  font-weight: 400;
+  color: #b04a45;
+}
+
+.lv-cbar-meta {
+  font-size: 12px;
+  color: var(--lv-ink-4, #8b8178);
+}
+
+.lv-cbar-meta b {
+  color: var(--lv-ink-2, #4a423a);
+  font-weight: 600;
+}
+
+.lv-cbar-ops {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lv-cbar-select {
+  width: 128px;
+}
+
+.lv-cbar-note {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--lv-line, #e8e2d9);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--lv-ink-4, #8b8178);
+}
+
+.lv-cbar-warn {
+  color: #b04a45;
+}
+
+/* ───────── 页面主体 ───────── */
+
+.lv-tool-statrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.lv-tool-runbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--lv-line, #e8e2d9);
+  background: var(--lv-surface-2, #faf8f5);
+}
+
+.lv-tool-runbar .lv-tool-hint {
+  flex: 1;
+  min-width: 200px;
+}
+
+.lv-tool-hint {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--lv-ink-4, #8b8178);
+}
+
+.lv-tool-empty {
+  padding: 30px 20px 36px;
+}
+
+.lv-tool-empty .el-empty {
+  padding: 12px 0;
+}
+
+.lv-tool-empty .el-empty__description p {
+  color: var(--lv-ink-4, #8b8178);
+}
+
+.lv-tool-busy {
+  padding: 26px 20px;
+  text-align: center;
+  color: var(--lv-ink-4, #8b8178);
+  font-size: 13px;
+}
+
+/* 引擎写入区：交给 innerHTML，Vue 不管里面的节点 */
+.lv-tool-out {
+  min-height: 40px;
+}
+
+.lv-tool-out:empty {
+  min-height: 0;
+}
+
+/* ───────── 版本对比的双栏 ───────── */
+
+.lv-tool-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 1100px) {
+  .lv-tool-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lv-tool-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lv-tool-col-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--lv-ink-2, #4a423a);
+}
+
+.lv-tool-col-head b {
+  font-size: 13px;
+}
+
+.lv-tool-col-head .lv-tool-hint {
+  flex: 1;
+  text-align: right;
+}
+
+.lv-tool-file {
+  display: none;
+}
+
+/* ───────── 批量审查 ───────── */
+
+.lv-batch-drop {
+  margin-bottom: 12px;
+}
+
+.lv-batch-drop .el-upload,
+.lv-batch-drop .el-upload-dragger {
+  width: 100%;
+}
+
+.lv-batch-drop .el-upload-dragger {
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-color: var(--lv-line, #e8e2d9);
+}
+
+.lv-batch-drop .el-icon-upload {
+  margin-top: 0;
+  font-size: 34px;
+  color: var(--lv-seal, #a3231f);
+}
+
+.lv-batch-drop .el-upload__text {
+  font-size: 13px;
+  color: var(--lv-ink-2, #4a423a);
+  line-height: 1.8;
+}
+
+.lv-batch-drop .el-upload__text em {
+  color: var(--lv-seal, #a3231f);
+  font-style: normal;
+}
+
+.lv-batch-drop .el-upload__tip {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--lv-ink-4, #8b8178);
+}
+
+/* ───────── 写入台账 ───────── */
+
+.lv-mil-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.lv-mil-form .el-form-item {
+  margin-bottom: 0;
+}
+
+.lv-mil-name {
+  width: 300px;
+}
+
+.lv-mil-date {
+  width: 148px;
+}
+
+.lv-mil-raw {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--lv-ink-4, #8b8178);
+}
+
+.lv-mil-raw .lv-mil-warn {
+  color: #b04a45;
+  font-style: normal;
+}
+
+.lv-mil-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.lv-mil-foot .lv-tool-hint {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* 引擎结果里的表头沿用同类紧凑风格 */
+.lv-engine .lv-tool-hint {
+  font-family: inherit;
+}

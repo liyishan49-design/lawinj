@@ -1,0 +1,40 @@
+/**
+* I think element-ui's default theme color is too light for long-term use.
+* So I modified the default color and you can modify it to your liking.
+**/
+
+/* theme color —— 律衡 · LawDesk 印章红主色（勿改成其它色值，全站派生色依赖它） */
+$--color-primary: #a3231f;
+$--color-success: #067647;
+$--color-warning: #b54708;
+$--color-danger: #b42318;
+$--color-info: #68737f;
+
+$--button-font-weight: 500;
+
+/* 文字：墨色灰阶 */
+$--color-text-primary: #18222e;
+$--color-text-regular: #3b4755;
+$--color-text-secondary: #68737f;
+
+/* 描边：纸面灰阶 */
+$--border-color-base: #d7dbe0;
+$--border-color-light: #dfe4ed;
+$--border-color-lighter: #e6ebf5;
+
+/* 圆角略柔化，接近律衡原型的 8px 基调 */
+$--border-radius-base: 6px;
+$--border-radius-small: 5px;
+
+$--table-border: 1px solid #e6ebf5;
+
+/* icon font path, required */
+$--font-path: '~element-ui/lib/theme-chalk/fonts';
+
+@import "~element-ui/packages/theme-chalk/src/index";
+
+// the :export directive is the magic sauce for webpack
+// https://www.bluematador.com/blog/how-to-share-variables-between-js-and-sass
+:export {
+  theme: $--color-primary;
+}

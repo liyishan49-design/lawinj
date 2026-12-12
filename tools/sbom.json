@@ -1,0 +1,1695 @@
+{
+ "backend": [
+  {
+   "jar": "HikariCP-7.0.2.jar",
+   "group": "com.zaxxer",
+   "artifact": "HikariCP",
+   "version": "7.0.2",
+   "license": "The Apache Software License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "SparseBitSet-1.3.jar",
+   "group": "com.zaxxer",
+   "artifact": "SparseBitSet",
+   "version": "1.3",
+   "license": "The Apache Software License, Version 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "aspectjweaver-1.9.25.1.jar",
+   "group": "org.aspectj",
+   "artifact": "aspectjweaver",
+   "version": "1.9.25.1",
+   "license": "Eclipse Public License - v 2.0",
+   "licenseUrl": "https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.txt",
+   "family": "EPL 系（弱传染）",
+   "scope": "backend"
+  },
+  {
+   "jar": "caffeine-3.2.4.jar",
+   "group": "com.github.ben-manes.caffeine",
+   "artifact": "caffeine",
+   "version": "3.2.4",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "classmate-1.7.3.jar",
+   "group": "com.fasterxml",
+   "artifact": "classmate",
+   "version": "1.7.3",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "commons-codec-1.21.0.jar",
+   "group": "commons-codec",
+   "artifact": "commons-codec",
+   "version": "1.21.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "commons-collections4-4.6.0.jar",
+   "group": "org.apache.commons",
+   "artifact": "commons-collections4",
+   "version": "4.6.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "commons-compress-1.28.0.jar",
+   "group": "org.apache.commons",
+   "artifact": "commons-compress",
+   "version": "1.28.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "commons-io-2.22.0.jar",
+   "group": "commons-io",
+   "artifact": "commons-io",
+   "version": "2.22.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "commons-lang3-3.20.0.jar",
+   "group": "org.apache.commons",
+   "artifact": "commons-lang3",
+   "version": "3.20.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "commons-logging-1.3.6.jar",
+   "group": "commons-logging",
+   "artifact": "commons-logging",
+   "version": "1.3.6",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "commons-math3-3.6.1.jar",
+   "group": "org.apache.commons",
+   "artifact": "commons-math3",
+   "version": "3.6.1",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "commons-pool2-2.13.1.jar",
+   "group": "org.apache.commons",
+   "artifact": "commons-pool2",
+   "version": "2.13.1",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "curvesapi-1.08.jar",
+   "group": "com.github.virtuald",
+   "artifact": "curvesapi",
+   "version": "1.08",
+   "license": "BSD License",
+   "licenseUrl": "http://opensource.org/licenses/BSD-3-Clause",
+   "family": "BSD",
+   "scope": "backend"
+  },
+  {
+   "jar": "druid-1.2.28.jar",
+   "group": "com.alibaba",
+   "artifact": "druid",
+   "version": "1.2.28",
+   "license": "Apache 2",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "druid-spring-boot-4-starter-1.2.28.jar",
+   "group": "com.alibaba",
+   "artifact": "druid-spring-boot-4-starter",
+   "version": "1.2.28",
+   "license": "Apache 2",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "error_prone_annotations-2.49.0.jar",
+   "group": "com.google.errorprone",
+   "artifact": "error_prone_annotations",
+   "version": "2.49.0",
+   "license": "Apache 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "fastjson2-2.0.66.jar",
+   "group": "com.alibaba.fastjson2",
+   "artifact": "fastjson2",
+   "version": "2.0.66",
+   "license": "Apache 2",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "filters-2.0.235-1.jar",
+   "group": "com.jhlabs",
+   "artifact": "filters",
+   "version": "2.0.235-1",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "hibernate-validator-9.1.5.Final.jar",
+   "group": "org.hibernate.validator",
+   "artifact": "hibernate-validator",
+   "version": "9.1.5.Final",
+   "license": "Apache License 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jackson-annotations-2.21.jar",
+   "group": "com.fasterxml.jackson.core",
+   "artifact": "jackson-annotations",
+   "version": "2.21",
+   "license": "The Apache Software License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jackson-core-2.21.7.jar",
+   "group": "com.fasterxml.jackson.core",
+   "artifact": "jackson-core",
+   "version": "2.21.7",
+   "license": "The Apache Software License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jackson-core-3.1.7.jar",
+   "group": "tools.jackson.core",
+   "artifact": "jackson-core",
+   "version": "3.1.7",
+   "license": "The Apache Software License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jackson-databind-2.21.7.jar",
+   "group": "com.fasterxml.jackson.core",
+   "artifact": "jackson-databind",
+   "version": "2.21.7",
+   "license": "The Apache Software License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jackson-databind-3.1.7.jar",
+   "group": "tools.jackson.core",
+   "artifact": "jackson-databind",
+   "version": "3.1.7",
+   "license": "The Apache Software License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jackson-dataformat-yaml-2.21.7.jar",
+   "group": "com.fasterxml.jackson.dataformat",
+   "artifact": "jackson-dataformat-yaml",
+   "version": "2.21.7",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jackson-datatype-jsr310-2.21.7.jar",
+   "group": "com.fasterxml.jackson.datatype",
+   "artifact": "jackson-datatype-jsr310",
+   "version": "2.21.7",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jakarta.activation-api-2.1.4.jar",
+   "group": "jakarta.activation",
+   "artifact": "jakarta.activation-api",
+   "version": "2.1.4",
+   "license": "EDL 1.0",
+   "licenseUrl": "http://www.eclipse.org/org/documents/edl-v10.php",
+   "family": "EDL 1.0（BSD 类，宽松）",
+   "scope": "backend"
+  },
+  {
+   "jar": "jakarta.annotation-api-3.0.0.jar",
+   "group": "jakarta.annotation",
+   "artifact": "jakarta.annotation-api",
+   "version": "3.0.0",
+   "license": "EPL 2.0",
+   "licenseUrl": "https://www.eclipse.org/legal/epl-2.0",
+   "family": "EPL 系（弱传染）",
+   "scope": "backend"
+  },
+  {
+   "jar": "jakarta.servlet-api-6.1.0.jar",
+   "group": "jakarta.servlet",
+   "artifact": "jakarta.servlet-api",
+   "version": "6.1.0",
+   "license": "EPL 2.0",
+   "licenseUrl": "http://www.eclipse.org/legal/epl-2.0",
+   "family": "EPL 系（弱传染）",
+   "scope": "backend"
+  },
+  {
+   "jar": "jakarta.validation-api-3.1.1.jar",
+   "group": "jakarta.validation",
+   "artifact": "jakarta.validation-api",
+   "version": "3.1.1",
+   "license": "Apache License 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jakarta.xml.bind-api-4.0.5.jar",
+   "group": "jakarta.xml.bind",
+   "artifact": "jakarta.xml.bind-api",
+   "version": "4.0.5",
+   "license": "EDL 1.0（BSD 类）",
+   "licenseUrl": "",
+   "family": "BSD",
+   "scope": "backend"
+  },
+  {
+   "jar": "jboss-logging-3.6.3.Final.jar",
+   "group": "org.jboss.logging",
+   "artifact": "jboss-logging",
+   "version": "3.6.3.Final",
+   "license": "Apache License 2.0",
+   "licenseUrl": "https://repository.jboss.org/licenses/apache-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jjwt-api-0.13.0.jar",
+   "group": "io.jsonwebtoken",
+   "artifact": "jjwt-api",
+   "version": "0.13.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jjwt-impl-0.13.0.jar",
+   "group": "io.jsonwebtoken",
+   "artifact": "jjwt-impl",
+   "version": "0.13.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jjwt-jackson-0.13.0.jar",
+   "group": "io.jsonwebtoken",
+   "artifact": "jjwt-jackson",
+   "version": "0.13.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jna-jpms-5.19.1.jar",
+   "group": "net.java.dev.jna",
+   "artifact": "jna-jpms",
+   "version": "5.19.1",
+   "license": "LGPL-2.1-or-later",
+   "licenseUrl": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1",
+   "family": "LGPL 系（弱传染，动态链接可用）",
+   "scope": "backend"
+  },
+  {
+   "jar": "jna-platform-jpms-5.19.1.jar",
+   "group": "net.java.dev.jna",
+   "artifact": "jna-platform-jpms",
+   "version": "5.19.1",
+   "license": "LGPL-2.1-or-later",
+   "licenseUrl": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1",
+   "family": "LGPL 系（弱传染，动态链接可用）",
+   "scope": "backend"
+  },
+  {
+   "jar": "jspecify-1.0.1.jar",
+   "group": "org.jspecify",
+   "artifact": "jspecify",
+   "version": "1.0.1",
+   "license": "The Apache License, Version 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "jsqlparser-4.7.jar",
+   "group": "com.github.jsqlparser",
+   "artifact": "jsqlparser",
+   "version": "4.7",
+   "license": "GNU Library or Lesser General Public License (LGPL) V2.1",
+   "licenseUrl": "http://www.gnu.org/licenses/lgpl-2.1.html",
+   "family": "LGPL 系（弱传染，动态链接可用）",
+   "scope": "backend"
+  },
+  {
+   "jar": "jul-to-slf4j-2.0.20.jar",
+   "group": "org.slf4j",
+   "artifact": "jul-to-slf4j",
+   "version": "2.0.20",
+   "license": "MIT",
+   "licenseUrl": "",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "kaptcha-2.3.3.jar",
+   "group": "pro.fessional",
+   "artifact": "kaptcha",
+   "version": "2.3.3",
+   "license": "The Apache Software License, Version 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "lettuce-core-7.5.2.RELEASE.jar",
+   "group": "io.lettuce",
+   "artifact": "lettuce-core",
+   "version": "7.5.2.RELEASE",
+   "license": "MIT",
+   "licenseUrl": "https://github.com/redis/lettuce/blob/main/LICENSE",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "log4j-api-2.25.5.jar",
+   "group": "org.apache.logging.log4j",
+   "artifact": "log4j-api",
+   "version": "2.25.5",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "log4j-to-slf4j-2.25.5.jar",
+   "group": "org.apache.logging.log4j",
+   "artifact": "log4j-to-slf4j",
+   "version": "2.25.5",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "logback-classic-1.5.38.jar",
+   "group": "ch.qos.logback",
+   "artifact": "logback-classic",
+   "version": "1.5.38",
+   "license": "EPL-1.0 / LGPL-2.1",
+   "licenseUrl": "",
+   "family": "LGPL 系（弱传染，动态链接可用）",
+   "scope": "backend"
+  },
+  {
+   "jar": "logback-core-1.5.38.jar",
+   "group": "ch.qos.logback",
+   "artifact": "logback-core",
+   "version": "1.5.38",
+   "license": "EPL-1.0 / LGPL-2.1",
+   "licenseUrl": "",
+   "family": "LGPL 系（弱传染，动态链接可用）",
+   "scope": "backend"
+  },
+  {
+   "jar": "micrometer-commons-1.17.2.jar",
+   "group": "io.micrometer",
+   "artifact": "micrometer-commons",
+   "version": "1.17.2",
+   "license": "The Apache Software License, Version 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "micrometer-observation-1.17.2.jar",
+   "group": "io.micrometer",
+   "artifact": "micrometer-observation",
+   "version": "1.17.2",
+   "license": "The Apache Software License, Version 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "mybatis-3.5.19.jar",
+   "group": "org.mybatis",
+   "artifact": "mybatis",
+   "version": "3.5.19",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "mybatis-spring-4.1.0.jar",
+   "group": "org.mybatis",
+   "artifact": "mybatis-spring",
+   "version": "4.1.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "mybatis-spring-boot-autoconfigure-4.1.0.jar",
+   "group": "org.mybatis.spring.boot",
+   "artifact": "mybatis-spring-boot-autoconfigure",
+   "version": "4.1.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "mybatis-spring-boot-starter-4.1.0.jar",
+   "group": "org.mybatis.spring.boot",
+   "artifact": "mybatis-spring-boot-starter",
+   "version": "4.1.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "mysql-connector-j-9.7.0.jar",
+   "group": "com.mysql",
+   "artifact": "mysql-connector-j",
+   "version": "9.7.0",
+   "license": "The GNU General Public License, v2 with Universal FOSS Exception, v1.0",
+   "licenseUrl": "",
+   "family": "GPL-2.0 + Universal FOSS Exception",
+   "scope": "backend"
+  },
+  {
+   "jar": "netty-buffer-4.2.19.Final.jar",
+   "group": "io.netty",
+   "artifact": "netty-buffer",
+   "version": "4.2.19.Final",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "netty-codec-base-4.2.19.Final.jar",
+   "group": "io.netty",
+   "artifact": "netty-codec-base",
+   "version": "4.2.19.Final",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "netty-codec-dns-4.2.19.Final.jar",
+   "group": "io.netty",
+   "artifact": "netty-codec-dns",
+   "version": "4.2.19.Final",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "netty-common-4.2.19.Final.jar",
+   "group": "io.netty",
+   "artifact": "netty-common",
+   "version": "4.2.19.Final",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "netty-handler-4.2.19.Final.jar",
+   "group": "io.netty",
+   "artifact": "netty-handler",
+   "version": "4.2.19.Final",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "netty-resolver-4.2.19.Final.jar",
+   "group": "io.netty",
+   "artifact": "netty-resolver",
+   "version": "4.2.19.Final",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "netty-resolver-dns-4.2.19.Final.jar",
+   "group": "io.netty",
+   "artifact": "netty-resolver-dns",
+   "version": "4.2.19.Final",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "netty-transport-4.2.19.Final.jar",
+   "group": "io.netty",
+   "artifact": "netty-transport",
+   "version": "4.2.19.Final",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "netty-transport-native-unix-common-4.2.19.Final.jar",
+   "group": "io.netty",
+   "artifact": "netty-transport-native-unix-common",
+   "version": "4.2.19.Final",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "oshi-common-7.7.3.jar",
+   "group": "com.github.oshi",
+   "artifact": "oshi-common",
+   "version": "7.7.3",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "oshi-core-7.7.3.jar",
+   "group": "com.github.oshi",
+   "artifact": "oshi-core",
+   "version": "7.7.3",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "pagehelper-6.1.1.jar",
+   "group": "com.github.pagehelper",
+   "artifact": "pagehelper",
+   "version": "6.1.1",
+   "license": "The MIT License (MIT)",
+   "licenseUrl": "https://github.com/pagehelper/Mybatis-PageHelper/blob/master/LICENSE",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "pagehelper-spring-boot-autoconfigure-4.1.1.jar",
+   "group": "com.github.pagehelper",
+   "artifact": "pagehelper-spring-boot-autoconfigure",
+   "version": "4.1.1",
+   "license": "The MIT License (MIT)",
+   "licenseUrl": "https://github.com/pagehelper/pagehelper-spring-boot/blob/master/LICENSE",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "pagehelper-spring-boot-starter-4.1.1.jar",
+   "group": "com.github.pagehelper",
+   "artifact": "pagehelper-spring-boot-starter",
+   "version": "4.1.1",
+   "license": "The MIT License (MIT)",
+   "licenseUrl": "https://github.com/pagehelper/pagehelper-spring-boot/blob/master/LICENSE",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "poi-6.0.0.jar",
+   "group": "org.apache.poi",
+   "artifact": "poi",
+   "version": "6.0.0",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "poi-ooxml-6.0.0.jar",
+   "group": "org.apache.poi",
+   "artifact": "poi-ooxml",
+   "version": "6.0.0",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "poi-ooxml-lite-6.0.0.jar",
+   "group": "org.apache.poi",
+   "artifact": "poi-ooxml-lite",
+   "version": "6.0.0",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "prefixmap-2.1.0.jar",
+   "group": "nl.basjes.collections",
+   "artifact": "prefixmap",
+   "version": "2.1.0",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "quartz-2.5.2.jar",
+   "group": "org.quartz-scheduler",
+   "artifact": "quartz",
+   "version": "2.5.2",
+   "license": "The Apache License, Version 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "reactive-streams-1.0.4.jar",
+   "group": "org.reactivestreams",
+   "artifact": "reactive-streams",
+   "version": "1.0.4",
+   "license": "MIT-0",
+   "licenseUrl": "https://spdx.org/licenses/MIT-0.html",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "reactor-core-3.8.8.jar",
+   "group": "io.projectreactor",
+   "artifact": "reactor-core",
+   "version": "3.8.8",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "redis-authx-core-0.1.1-beta2.jar",
+   "group": "redis.clients.authentication",
+   "artifact": "redis-authx-core",
+   "version": "0.1.1-beta2",
+   "license": "MIT",
+   "licenseUrl": "https://github.com/redis/redis-authx-core/blob/master/LICENSE",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "ruoyi-common-3.9.2.jar",
+   "group": "",
+   "artifact": "ruoyi-common",
+   "version": "3.9.2",
+   "license": "MIT",
+   "licenseUrl": "",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "ruoyi-framework-3.9.2.jar",
+   "group": "",
+   "artifact": "ruoyi-framework",
+   "version": "3.9.2",
+   "license": "MIT",
+   "licenseUrl": "",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "ruoyi-generator-3.9.2.jar",
+   "group": "",
+   "artifact": "ruoyi-generator",
+   "version": "3.9.2",
+   "license": "MIT",
+   "licenseUrl": "",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "ruoyi-quartz-3.9.2.jar",
+   "group": "",
+   "artifact": "ruoyi-quartz",
+   "version": "3.9.2",
+   "license": "MIT",
+   "licenseUrl": "",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "ruoyi-system-3.9.2.jar",
+   "group": "",
+   "artifact": "ruoyi-system",
+   "version": "3.9.2",
+   "license": "MIT",
+   "licenseUrl": "",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "slf4j-api-2.0.20.jar",
+   "group": "org.slf4j",
+   "artifact": "slf4j-api",
+   "version": "2.0.20",
+   "license": "MIT",
+   "licenseUrl": "",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "snakeyaml-2.6.jar",
+   "group": "org.yaml",
+   "artifact": "snakeyaml",
+   "version": "2.6",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-aop-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-aop",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-beans-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-beans",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-autoconfigure-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-autoconfigure",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-cache-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-cache",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-data-commons-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-data-commons",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-data-redis-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-data-redis",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-http-converter-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-http-converter",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-jackson-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-jackson",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-jarmode-tools-4.1.2.jar",
+   "group": "",
+   "artifact": "spring-boot-jarmode-tools",
+   "version": "4.1.2",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-jdbc-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-jdbc",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-netty-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-netty",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-persistence-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-persistence",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-quartz-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-quartz",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-security-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-security",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-servlet-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-servlet",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-sql-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-sql",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-tomcat-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-tomcat",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-transaction-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-transaction",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-validation-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-validation",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-web-server-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-web-server",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-boot-webmvc-4.1.2.jar",
+   "group": "org.springframework.boot",
+   "artifact": "spring-boot-webmvc",
+   "version": "4.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-context-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-context",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-context-support-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-context-support",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-core-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-core",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-data-commons-4.1.2.jar",
+   "group": "org.springframework.data",
+   "artifact": "spring-data-commons",
+   "version": "4.1.2",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-data-keyvalue-4.1.2.jar",
+   "group": "org.springframework.data",
+   "artifact": "spring-data-keyvalue",
+   "version": "4.1.2",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-data-redis-4.1.2.jar",
+   "group": "org.springframework.data",
+   "artifact": "spring-data-redis",
+   "version": "4.1.2",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-expression-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-expression",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-jdbc-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-jdbc",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-messaging-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-messaging",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-oxm-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-oxm",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-security-config-7.1.2.jar",
+   "group": "org.springframework.security",
+   "artifact": "spring-security-config",
+   "version": "7.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-security-core-7.1.2.jar",
+   "group": "org.springframework.security",
+   "artifact": "spring-security-core",
+   "version": "7.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-security-crypto-7.1.2.jar",
+   "group": "org.springframework.security",
+   "artifact": "spring-security-crypto",
+   "version": "7.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-security-web-7.1.2.jar",
+   "group": "org.springframework.security",
+   "artifact": "spring-security-web",
+   "version": "7.1.2",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-tx-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-tx",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-web-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-web",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "spring-webmvc-7.0.10.jar",
+   "group": "org.springframework",
+   "artifact": "spring-webmvc",
+   "version": "7.0.10",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "springdoc-openapi-starter-common-3.2.0.jar",
+   "group": "org.springdoc",
+   "artifact": "springdoc-openapi-starter-common",
+   "version": "3.2.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "springdoc-openapi-starter-webmvc-api-3.2.0.jar",
+   "group": "org.springdoc",
+   "artifact": "springdoc-openapi-starter-webmvc-api",
+   "version": "3.2.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "springdoc-openapi-starter-webmvc-ui-3.2.0.jar",
+   "group": "org.springdoc",
+   "artifact": "springdoc-openapi-starter-webmvc-ui",
+   "version": "3.2.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "swagger-annotations-jakarta-2.2.55.jar",
+   "group": "io.swagger.core.v3",
+   "artifact": "swagger-annotations-jakarta",
+   "version": "2.2.55",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "swagger-core-jakarta-2.2.55.jar",
+   "group": "io.swagger.core.v3",
+   "artifact": "swagger-core-jakarta",
+   "version": "2.2.55",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "swagger-models-jakarta-2.2.55.jar",
+   "group": "io.swagger.core.v3",
+   "artifact": "swagger-models-jakarta",
+   "version": "2.2.55",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "swagger-ui-5.34.0.jar",
+   "group": "org.webjars",
+   "artifact": "swagger-ui",
+   "version": "5.34.0",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "tomcat-embed-core-11.0.27.jar",
+   "group": "org.apache.tomcat.embed",
+   "artifact": "tomcat-embed-core",
+   "version": "11.0.27",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "tomcat-embed-el-11.0.27.jar",
+   "group": "org.apache.tomcat.embed",
+   "artifact": "tomcat-embed-el",
+   "version": "11.0.27",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "tomcat-embed-websocket-11.0.27.jar",
+   "group": "org.apache.tomcat.embed",
+   "artifact": "tomcat-embed-websocket",
+   "version": "11.0.27",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "velocity-engine-core-2.4.1.jar",
+   "group": "org.apache.velocity",
+   "artifact": "velocity-engine-core",
+   "version": "2.4.1",
+   "license": "Apache-2.0",
+   "licenseUrl": "",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "webjars-locator-lite-1.1.5.jar",
+   "group": "org.webjars",
+   "artifact": "webjars-locator-lite",
+   "version": "1.1.5",
+   "license": "MIT",
+   "licenseUrl": "https://github.com/webjars/webjars-locator-lite/blob/main/LICENSE.md",
+   "family": "MIT",
+   "scope": "backend"
+  },
+  {
+   "jar": "xmlbeans-5.4.1.jar",
+   "group": "org.apache.xmlbeans",
+   "artifact": "xmlbeans",
+   "version": "5.4.1",
+   "license": "The Apache Software License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  },
+  {
+   "jar": "yauaa-8.3.0.jar",
+   "group": "nl.basjes.parse.useragent",
+   "artifact": "yauaa",
+   "version": "8.3.0",
+   "license": "Apache License, Version 2.0",
+   "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "family": "Apache-2.0",
+   "scope": "backend"
+  }
+ ],
+ "frontend": [
+  {
+   "name": "@riophae/vue-treeselect",
+   "version": "0.4.0",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "@vue/cli-plugin-babel",
+   "version": "4.4.6",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "devDependencies",
+   "installed": true
+  },
+  {
+   "name": "@vue/cli-service",
+   "version": "4.4.6",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "devDependencies",
+   "installed": true
+  },
+  {
+   "name": "axios",
+   "version": "0.30.3",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "babel-plugin-dynamic-import-node",
+   "version": "2.3.3",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "devDependencies",
+   "installed": true
+  },
+  {
+   "name": "chalk",
+   "version": "4.1.0",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "devDependencies",
+   "installed": true
+  },
+  {
+   "name": "clipboard",
+   "version": "2.0.8",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "compression-webpack-plugin",
+   "version": "6.1.2",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "devDependencies",
+   "installed": true
+  },
+  {
+   "name": "connect",
+   "version": "3.6.6",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "devDependencies",
+   "installed": true
+  },
+  {
+   "name": "core-js",
+   "version": "3.37.1",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "echarts",
+   "version": "5.4.0",
+   "license": "Apache-2.0",
+   "family": "Apache-2.0",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "element-ui",
+   "version": "2.15.14",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "file-saver",
+   "version": "2.0.5",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "fuse.js",
+   "version": "6.4.3",
+   "license": "Apache-2.0",
+   "family": "Apache-2.0",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "highlight.js",
+   "version": "9.18.5",
+   "license": "BSD-3-Clause",
+   "family": "BSD",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "js-beautify",
+   "version": "1.13.0",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "js-cookie",
+   "version": "3.0.1",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "jsencrypt",
+   "version": "3.0.0-rc.1",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "nprogress",
+   "version": "0.2.0",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "quill",
+   "version": "2.0.2",
+   "license": "BSD-3-Clause",
+   "family": "BSD",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "sass",
+   "version": "1.32.13",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "devDependencies",
+   "installed": true
+  },
+  {
+   "name": "sass-loader",
+   "version": "10.1.1",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "devDependencies",
+   "installed": true
+  },
+  {
+   "name": "screenfull",
+   "version": "5.0.2",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "script-ext-html-webpack-plugin",
+   "version": "2.1.5",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "devDependencies",
+   "installed": true
+  },
+  {
+   "name": "sortablejs",
+   "version": "1.10.2",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "svg-sprite-loader",
+   "version": "5.1.1",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "devDependencies",
+   "installed": true
+  },
+  {
+   "name": "vue",
+   "version": "2.6.12",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "vue-count-to",
+   "version": "1.0.13",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "vue-cropper",
+   "version": "0.5.5",
+   "license": "ISC",
+   "family": "ISC（宽松）",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "vue-router",
+   "version": "3.4.9",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "vue-template-compiler",
+   "version": "2.6.12",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "devDependencies",
+   "installed": true
+  },
+  {
+   "name": "vuedraggable",
+   "version": "2.24.3",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  },
+  {
+   "name": "vuex",
+   "version": "3.6.0",
+   "license": "MIT",
+   "family": "MIT",
+   "scope": "dependencies",
+   "installed": true
+  }
+ ],
+ "runtime": [
+  {
+   "name": "RuoYi-Vue（若依后台框架）",
+   "version": "3.9.2",
+   "license": "MIT",
+   "use": "后端基础框架（权限、菜单、代码生成）",
+   "note": "保留原版权声明即可商用"
+  },
+  {
+   "name": "Element UI",
+   "version": "2.15.x",
+   "license": "MIT",
+   "use": "前端组件库",
+   "note": "随前端打包，无须开源自有代码"
+  },
+  {
+   "name": "Vue.js",
+   "version": "2.7.x",
+   "license": "MIT",
+   "use": "前端框架",
+   "note": ""
+  },
+  {
+   "name": "OpenJDK 17 (Temurin)",
+   "version": "17.0.12",
+   "license": "GPLv2 + Classpath Exception",
+   "use": "Java 运行时",
+   "note": "CE 例外允许随应用分发，无须开源业务代码"
+  },
+  {
+   "name": "MySQL Community Server",
+   "version": "8.0.40",
+   "license": "GPLv2",
+   "use": "数据库服务",
+   "note": "★ 随包分发即属分发 GPL 软件；建议由买方自行安装或另购商业授权"
+  },
+  {
+   "name": "MySQL Connector/J",
+   "version": "9.7.0",
+   "license": "GPLv2 + FOSS Exception",
+   "use": "JDBC 驱动",
+   "note": "FOSS 例外允许随开源/商业应用分发，通常无须开源业务代码，但需保留声明"
+  },
+  {
+   "name": "Redis",
+   "version": "5.0.14",
+   "license": "BSD-3-Clause",
+   "use": "缓存与会话",
+   "note": "5.x 为 BSD；7.4 起改为 RSALv2/SSPL，升级需注意"
+  },
+  {
+   "name": "Microsoft Edge WebView2 Runtime",
+   "version": "系统自带",
+   "license": "Microsoft 可再分发许可",
+   "use": "客户端内嵌浏览器",
+   "note": "随 Windows 分发需遵守微软再分发条款"
+  },
+  {
+   "name": "Microsoft.Web.WebView2 SDK",
+   "version": "1.0.4370.26",
+   "license": "Microsoft 许可",
+   "use": "客户端 SDK（DLL）",
+   "note": "允许随应用分发"
+  }
+ ]
+}

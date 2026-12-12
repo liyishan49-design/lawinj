@@ -1,0 +1,16 @@
+LawinJ
+Copyright (C) 2026 the LawinJ authors
+
+LawinJ is free software licensed under the GNU Affero General Public License,
+version 3. The full license is in the file LICENSE.
+
+This project is built on RuoYi-Vue 3.9.2, which remains under the MIT License.
+The MIT notice is in ruoyi/LICENSE and must be kept with those portions.
+
+Third-party components keep their own licenses. The summary, including
+components that need care when distributed together with AGPL-3.0 code, is in
+THIRD_PARTY_LICENSES.md. A Chinese component notice is in
+licenses/第三方组件与许可证声明.md. The machine-readable list is tools/sbom.json.
+
+MySQL Community Server, when shipped beside LawinJ, stays under GPL-2.0.
+Its license text is licenses/COPYING-GPL-2.0.txt.

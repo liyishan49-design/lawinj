@@ -1,0 +1,20 @@
+﻿<service>
+  <!-- __LVHENG_ROOT__ 在安装时换成实际安装目录。不要把真实密钥写进这个文件。 -->
+  <id>LVHENG_WEB</id>
+  <name>LawinJ · 网页服务</name>
+  <description>LawinJ 页面（端口 8080，含 /health）</description>
+  <executable>__LVHENG_ROOT__\runtime\python\python.exe</executable>
+  <arguments>"__LVHENG_ROOT__\tools\serve-dist.py" --port 8080 --backend http://127.0.0.1:18080</arguments>
+  <workingdirectory>__LVHENG_ROOT__</workingdirectory>
+  <startmode>Automatic</startmode>
+  <depend>LVHENG_APP</depend>
+  <logpath>__LVHENG_ROOT__\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>4</keepFiles>
+  </log>
+  <onfailure action="restart" delay="10 sec"/>
+  <resetfailure>1 hour</resetfailure>
+  <stoptimeout>15 sec</stoptimeout>
+  <killTree>true</killTree>
+</service>
