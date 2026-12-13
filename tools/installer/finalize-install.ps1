@@ -294,7 +294,6 @@ function Write-LvhengSecretFiles([string]$Dir, [string]$RootPassword, [string]$A
     ('LVHENG_DB_PASSWORD=' + $AppPassword),
     ('LVHENG_TOKEN_SECRET=' + $Extra['LVHENG_TOKEN_SECRET']),
     ('LVHENG_DRUID_PASSWORD=' + $Extra['LVHENG_DRUID_PASSWORD']),
-    ('LVHENG_LICENSE_SECRET=' + $Extra['LVHENG_LICENSE_SECRET']),
     ('LVHENG_MYSQL_PORT=' + $MysqlListen),
     ('LVHENG_REDIS_PORT=' + $RedisListen)
   )
@@ -476,7 +475,6 @@ $appPw = ''
 $extra = @{
   LVHENG_TOKEN_SECRET = ''
   LVHENG_DRUID_PASSWORD = ''
-  LVHENG_LICENSE_SECRET = ''
   HUOSHAN_API_KEY = ''
 }
 if ($haveSecrets) {
@@ -487,7 +485,6 @@ if ($haveSecrets) {
   $rootPw = $db['root_password']
   $extra['LVHENG_TOKEN_SECRET'] = $sec['LVHENG_TOKEN_SECRET']
   $extra['LVHENG_DRUID_PASSWORD'] = $sec['LVHENG_DRUID_PASSWORD']
-  $extra['LVHENG_LICENSE_SECRET'] = $sec['LVHENG_LICENSE_SECRET']
   $extra['HUOSHAN_API_KEY'] = $sec['HUOSHAN_API_KEY']
   if (-not $appPw -or -not $rootPw) { Say '!! 已有密钥文件不完整，没有覆盖它们'; exit 1 }
   Say ('沿用已有密钥，不重新生成：' + $StateDir)
@@ -500,10 +497,9 @@ if ($haveSecrets) {
   $rootPw = New-LvHex 24
   $extra['LVHENG_TOKEN_SECRET'] = New-LvHex 32
   $extra['LVHENG_DRUID_PASSWORD'] = New-LvHex 24
-  $extra['LVHENG_LICENSE_SECRET'] = New-LvHex 32
   if ($env:HUOSHAN_API_KEY) { $extra['HUOSHAN_API_KEY'] = $env:HUOSHAN_API_KEY }
 }
-foreach ($secret in @($appPw, $rootPw, $extra['LVHENG_TOKEN_SECRET'], $extra['LVHENG_DRUID_PASSWORD'], $extra['LVHENG_LICENSE_SECRET'], $extra['HUOSHAN_API_KEY'])) {
+foreach ($secret in @($appPw, $rootPw, $extra['LVHENG_TOKEN_SECRET'], $extra['LVHENG_DRUID_PASSWORD'], $extra['HUOSHAN_API_KEY'])) {
   Add-LvRedact $secret
 }
 

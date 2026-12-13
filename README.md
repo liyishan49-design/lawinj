@@ -59,7 +59,6 @@ cd ../ruoyi-ui && npm install && npm run build:prod
 |---|---|
 | `LVHENG_DB_PASSWORD` | 业务库账号 `lvheng` 的密码 |
 | `LVHENG_TOKEN_SECRET` | 登录 JWT 签名密钥，至少 32 位。未设置或过短时后端拒绝启动 |
-| `LVHENG_LICENSE_SECRET` | 授权文件 HMAC 密钥，须与 `tools/license/keygen.py` 使用同一值 |
 | `LVHENG_DRUID_PASSWORD` | Druid 监控台口令。留空则监控台保持关闭 |
 | `HUOSHAN_API_KEY` | 合同 AI 的模型密钥。留空则 AI 功能关闭，不影响登录和办案 |
 | `LVHENG_ADMIN_PASSWORD` | 仅安装时使用，用来替换管理员初始口令 |
@@ -75,11 +74,11 @@ cd ../ruoyi-ui && npm install && npm run build:prod
 
 新建用户用的初始口令（参数 `sys.user.initPassword`）在种子库里是空的。创建或导入用户之前，先在「参数设置」里填一枚足够长的口令。
 
-请换成自己的数据库口令、JWT 密钥和授权密钥。不要把 `secrets.env`、`secrets.ini`、`db.ini`、`.pfx` 或私钥提交进仓库。若这套代码曾经在私人仓库里跑过，请轮换当时用过的数据库口令、`LVHENG_TOKEN_SECRET`、`LVHENG_LICENSE_SECRET`、模型 API 密钥，以及代码签名证书口令。公开树里已经没有这些值，但旧的私人历史里有过。
+请换成自己的数据库口令和 JWT 密钥。不要把 `secrets.env`、`secrets.ini`、`db.ini`、`.pfx` 或私钥提交进仓库。若这套代码曾经在私人仓库里跑过，请轮换当时用过的数据库口令、`LVHENG_TOKEN_SECRET`、模型 API 密钥，以及代码签名证书口令。公开树里已经没有这些值，但旧的私人历史里有过。
 
 ## 许可证
 
-LawinJ 自有代码以 **GNU AGPL-3.0** 许可，全文见 `LICENSE`。在服务器上跑修改过的版本、并让别人通过网络使用时，需要按 AGPL 第 13 条向这些用户提供对应源码。
+LawinJ 是免费、开源的软件，自有代码以 **GNU AGPL-3.0** 许可，全文见 `LICENSE`。在服务器上跑修改过的版本、并让别人通过网络使用时，需要按 AGPL 第 13 条向这些用户提供对应源码。
 
 RuoYi-Vue 部分仍是 MIT，声明保留在 `ruoyi/LICENSE`。第三方组件和与 AGPL 一起分发时要注意的许可证见 `NOTICE` 与 `THIRD_PARTY_LICENSES.md`。
 
@@ -103,6 +102,6 @@ LawinJ is a self-hosted workbench for law firms: contract review, statute lookup
 
 Screenshots are not in the tree yet. The Chinese section above is the full guide. Short version: install with `tools/deploy/deploy.sh` (Linux) or `tools/deploy/windows/deploy.ps1` (Windows), put secrets in the environment file from `tools/deploy/secrets.env.example`, and change the administrator password before anyone else can use the system. A source install that loads the upstream seed database starts with user `admin` and the public RuoYi bootstrap password `admin123`; the application blocks every other feature until that password is changed. Set `LVHENG_TOKEN_SECRET` to at least 32 characters or the backend will refuse to start.
 
-License: GNU AGPL-3.0 (`LICENSE`). The RuoYi-Vue portions remain MIT (`ruoyi/LICENSE`). See `THIRD_PARTY_LICENSES.md` before you ship MySQL, Redis, or the Windows client.
+License: GNU AGPL-3.0 (`LICENSE`). LawinJ is free and open source. The RuoYi-Vue portions remain MIT (`ruoyi/LICENSE`). See `THIRD_PARTY_LICENSES.md` before you ship MySQL, Redis, or the Windows client.
 
 This project is not accepting external code contributions yet. Issues are welcome. Paid deployment and support: liyishan49@gmail.com. The separate English edition site is https://lawdesk.pages.dev.

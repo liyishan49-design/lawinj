@@ -149,5 +149,5 @@ try {
 } catch { Exit-Lv 7 'UI is not on the published port' }
 if (Test-LvAdminStock) { Exit-Lv 12 'refusing success: admin password is still the stock password' }
 Write-LvLog "DEPLOY ok url=http://127.0.0.1:$($script:HttpPort)/ health=http://127.0.0.1:$($script:HttpPort)/health"
-Write-LvLog 'ASK human: a license file if they have one, an optional hostname, and HUOSHAN_API_KEY if they want contract AI.'
+Write-LvLog 'ASK human: an optional hostname, and HUOSHAN_API_KEY if they want contract AI.'
 Exit-Lv 0 'deployed'
