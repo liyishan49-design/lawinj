@@ -13,7 +13,6 @@
   <env name="HUOSHAN_API_KEY" value="${HUOSHAN_API_KEY}"/>
   <env name="LVHENG_DB_PASSWORD" value="${LVHENG_DB_PASSWORD}"/>
   <env name="LVHENG_TOKEN_SECRET" value="${LVHENG_TOKEN_SECRET}"/>
-  <env name="LVHENG_LICENSE_SECRET" value="${LVHENG_LICENSE_SECRET}"/>
   <env name="LANG" value="zh_CN.UTF-8"/>
   <logpath>__LVHENG_ROOT__\logs</logpath>
   <log mode="roll-by-size">

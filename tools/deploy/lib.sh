@@ -261,7 +261,7 @@ lv_ensure_secrets() {
   fi
   local k bytes
   # name bytes
-  for pair in "LVHENG_DB_PASSWORD 24" "LVHENG_TOKEN_SECRET 32" "LVHENG_DRUID_PASSWORD 24" "LVHENG_LICENSE_SECRET 32"; do
+  for pair in "LVHENG_DB_PASSWORD 24" "LVHENG_TOKEN_SECRET 32" "LVHENG_DRUID_PASSWORD 24"; do
     set -- $pair
     k="$1"
     bytes="$2"

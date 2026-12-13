@@ -162,8 +162,7 @@ Source: "{#Repo}\tools\sql\lv_approval.sql"; DestDir: "{app}\tools\sql"; Flags: 
 Source: "{#Repo}\tools\sql\lv_delegate.sql"; DestDir: "{app}\tools\sql"; Flags: ignoreversion
 Source: "{#Repo}\tools\sql\lv_seal_use.sql"; DestDir: "{app}\tools\sql"; Flags: ignoreversion
 Source: "{#Repo}\tools\sql\lv_client.sql"; DestDir: "{app}\tools\sql"; Flags: ignoreversion
-Source: "{#Repo}\tools\sql\lv_license.sql"; DestDir: "{app}\tools\sql"; Flags: ignoreversion
-Source: "{#Repo}\tools\sql\lv_license_menu.sql"; DestDir: "{app}\tools\sql"; Flags: ignoreversion
+Source: "{#Repo}\tools\sql\lv_license_remove.sql"; DestDir: "{app}\tools\sql"; Flags: ignoreversion
 Source: "{#Repo}\tools\sql\lv_soft_delete_docno_org.sql"; DestDir: "{app}\tools\sql"; Flags: ignoreversion
 Source: "{#Repo}\tools\sql\lv_menus_patch10.sql"; DestDir: "{app}\tools\sql"; Flags: ignoreversion
 Source: "{#Repo}\tools\sql\lv_menus_patch11.sql"; DestDir: "{app}\tools\sql"; Flags: ignoreversion

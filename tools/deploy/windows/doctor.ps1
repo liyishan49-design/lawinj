@@ -20,7 +20,7 @@ if (-not (Test-Path -LiteralPath $script:SecretsFile)) {
   Fail 'secrets file missing'
   Write-LvLog 'FIX powershell -File tools\deploy\windows\deploy.ps1 -Yes'
 } else { Pass 'secrets file present' }
-foreach ($key in @('LVHENG_DB_PASSWORD','LVHENG_TOKEN_SECRET','LVHENG_DRUID_PASSWORD','LVHENG_LICENSE_SECRET')) {
+foreach ($key in @('LVHENG_DB_PASSWORD','LVHENG_TOKEN_SECRET','LVHENG_DRUID_PASSWORD')) {
   if (Read-LvKey $key) { Pass "secret $key is set" } else { Fail "secret $key empty"; Write-LvLog "FIX remove the empty $key line and re-run deploy.ps1 -Yes" }
 }
 $script:MysqlPort = Read-LvIniPort (Join-Path $script:Repo 'mysql\my.ini') 3306

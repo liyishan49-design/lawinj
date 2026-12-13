@@ -90,7 +90,7 @@ else
   else
     pass "secrets file mode $perm"
   fi
-  for key in LVHENG_DB_PASSWORD LVHENG_TOKEN_SECRET LVHENG_DRUID_PASSWORD LVHENG_LICENSE_SECRET; do
+  for key in LVHENG_DB_PASSWORD LVHENG_TOKEN_SECRET LVHENG_DRUID_PASSWORD; do
     if [[ -n "$(lv_read_key "$key")" ]]; then
       pass "secret $key is set"
     else
@@ -167,25 +167,6 @@ if lv_mysql_alive && [[ -f "$ROOT_CNF" ]]; then
         fix "sudo bash tools/deploy/deploy.sh --yes    (only unrecorded files run; destructive files are not repeated)"
       else
         pass "migrations applied=$applied manifest=$manifest_n"
-      fi
-      # License. Do not select sig or raw_text.
-      lic="$(mysql_root --batch --skip-column-names "$DB_NAME" -e "SELECT IFNULL(edition,''), IFNULL(expire,''), IFNULL(seats,0), IFNULL(customer,'') FROM lv_license WHERE id=1" 2>/dev/null || true)"
-      trial="$(mysql_root --batch --skip-column-names "$DB_NAME" -e "SELECT config_value FROM sys_config WHERE config_key='lv.license.trial_start' LIMIT 1" 2>/dev/null || true)"
-      if [[ -n "$lic" ]]; then
-        pass "license row present ($lic)"
-        exp="$(printf '%s' "$lic" | awk '{print $2}')"
-        today="$(date +%F)"
-        if [[ -n "$exp" && "$exp" < "$today" ]]; then
-          warn "license expire $exp is before today; the app is read-only"
-          fix "ask the human for a new .lic file and import it in the license page. The signing key is LVHENG_LICENSE_SECRET in $SECRETS_FILE (do not print it)."
-        fi
-      elif [[ -n "$trial" ]]; then
-        pass "no license file; trial started at $trial"
-        warn "trial mode (30 days, 3 seats) until a license file is imported"
-        fix "ask the human for the firm's .lic file. Until then the system runs as a trial."
-      else
-        warn "license not started yet (trial begins on the first license API call)"
-        fix "open the app once as admin, or import a .lic file. This is not an outage."
       fi
       if lv_admin_is_stock; then
         fail "admin still has the stock password"

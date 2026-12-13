@@ -18,11 +18,10 @@ Ask, then wait. Do not guess.
 | Need | When | If they decline |
 |---|---|---|
 | New admin password | Before the first deploy can succeed, and again only if you pass `--reset-admin-password`. At least 10 characters, with a letter and a digit. Not `admin123` or another obvious default. Pass `LVHENG_ADMIN_PASSWORD` (preferred) or `--admin-password`. A terminal with no value prompts twice and does not echo. | Deploy exits 12. It will not report success while `admin` still has the stock password. Do not write the password into a file or the log. |
-| License file (`.lic`) | They have a signed license. Import it in the product's license page after login. The signing key is `LVHENG_LICENSE_SECRET` in the secrets file; `tools/license/keygen.py` must use the same value. | The system runs a 30-day, 3-seat trial. That is not an outage. |
 | Public hostname or TLS certificate | They want a name other than `http://<lan-ip>:8080`. | Keep port 8080. Do not install a new web server unless they ask. |
 | `HUOSHAN_API_KEY` | They want contract AI. Put it in the secrets file (one line) and restart. | Leave it unset. `/health` reports `ai=not-configured` and `ok` can still be true. |
 
-Do not ask them for the database password, token secret, Druid password, or license signing key. The deploy script generates those.
+Do not ask them for the database password, token secret, or Druid password. The deploy script generates those. The software is free and open source under AGPL-3.0.
 
 ## Where things live
 
@@ -69,7 +68,7 @@ A packaged install does not run `deploy.ps1`, so the stock `admin123` hash can s
 | 10 | Upgrade failed and rollback succeeded | The previous jar and database backup are back. Read the error, then try the upgrade again only after the cause is fixed. |
 | 11 | Upgrade failed and rollback failed | Stop. Restore manually from the path in the log (`/var/lib/lvheng/backups/lvheng-*.sql` and `releases/<stamp>/`). |
 | 20 | Doctor found a failure | Follow each `FIX` line, then re-run doctor. |
-| 21 | Doctor found only warnings | The system can be up. Read the warnings (missing AI key, trial license, demo accounts). A stock admin password is a failure (exit 20), not a warning. |
+| 21 | Doctor found only warnings | The system can be up. Read the warnings (missing AI key, demo accounts). A stock admin password is a failure (exit 20), not a warning. |
 
 ## Linux procedure
 
@@ -128,7 +127,7 @@ Expected: HTTP `200` and a body like:
 {"code":200,"msg":"操作成功","data":{"db":"up","redis":"up","ai":"not-configured","status":"up","version":"3.9.2","ok":true}}
 ```
 
-`ai` is `configured` only when `HUOSHAN_API_KEY` is set. It does not affect `ok`. A degraded check returns HTTP 503, `data.ok=false`, and `db`/`redis` of `up` or `down`. The body has no passwords, connection strings, license signature, or client rows.
+`ai` is `configured` only when `HUOSHAN_API_KEY` is set. It does not affect `ok`. A degraded check returns HTTP 503, `data.ok=false`, and `db`/`redis` of `up` or `down`. The body has no passwords, connection strings, or client rows.
 
 `/health` is anonymous because `SecurityConfig` already has `.requestMatchers("/health").permitAll()`. Nothing else was added to that allow-list.
 
@@ -140,15 +139,15 @@ The page is the Vue shell. Both checks use port 8080.
 sudo bash tools/deploy/doctor.sh
 ```
 
-Expected: lines `CHECK pass` for java, secrets, MySQL, Redis, both ports, and `/health`. Warnings for the stock admin password and the trial license are normal on a fresh install.
+Expected: lines `CHECK pass` for java, secrets, MySQL, Redis, both ports, and `/health`. A warning for demo accounts is normal on a fresh install. A stock admin password is a failure, not a warning.
 
 - Exit 0: clean.
-- Exit 21: warnings only (trial license, demo accounts, no AI key). Continue.
+- Exit 21: warnings only (demo accounts, no AI key). Continue.
 - Exit 20: a failure, including the stock admin password or a Druid console that is enabled with an empty password. Apply every `FIX` line, then run doctor again.
 
 ### 5. Tell the human
 
-Open `http://<this-machine>:8080/` and sign in with `admin` and the password you just set. If they have a `.lic` file, import it on the license page. Optional: give you `HUOSHAN_API_KEY` and a DNS name.
+Open `http://<this-machine>:8080/` and sign in with `admin` and the password you just set. Optional: give you `HUOSHAN_API_KEY` and a DNS name.
 
 ### 6. Upgrade
 
@@ -200,14 +199,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\deploy\windows\upgrade
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\deploy\windows\rollback.ps1 -Yes
 ```
 
-Expected status line is the same `LVHENG_STATUS=` JSON. Secrets are under `%ProgramData%\Lvheng\`, not in the repo. `install-services.ps1` reads that file when it builds `LVHENG_APP.xml` and injects `LVHENG_DB_PASSWORD`, `LVHENG_TOKEN_SECRET`, `LVHENG_DRUID_PASSWORD`, and `LVHENG_LICENSE_SECRET`.
+Expected status line is the same `LVHENG_STATUS=` JSON. Secrets are under `%ProgramData%\Lvheng\`, not in the repo. `install-services.ps1` reads that file when it builds `LVHENG_APP.xml` and injects `LVHENG_DB_PASSWORD`, `LVHENG_TOKEN_SECRET`, and `LVHENG_DRUID_PASSWORD`.
 
 Build flags: `-Build`, `-SkipBuild`, `-SkipFrontend`. SQL baseline rules match Linux (`-ApplyPending` sets the same behavior as `--apply-pending`).
 
 ## Decision points (do not improvise)
 
 1. `/health` is not 200. Run doctor. If the backend log says the database password was rejected, re-run deploy (it re-applies the password from the secrets file). Do not paste the password into a ticket.
-2. Doctor exit 21 and health is 200. Ship it. The warnings are the human's password and license, not a broken install.
+2. Doctor exit 21 and health is 200. Ship it. The warnings are the optional AI key and demo accounts, not a broken install.
 3. Upgrade exit 10. The previous version is running. Do not immediately upgrade again with the same bits.
 4. Upgrade exit 11. Stop and restore the backup path printed in the log. Do not run deploy against a half-restored database.
 5. Port 8080 is taken by something whose `/health` is not this schema. Pass `--http-port` or stop the other process. Do not publish `127.0.0.1:18080`.
@@ -220,7 +219,6 @@ Generated values are hex. The files are:
 - `LVHENG_DB_PASSWORD` — MySQL user `lvheng`
 - `LVHENG_TOKEN_SECRET` — login token
 - `LVHENG_DRUID_PASSWORD` — Druid console password (the console is disabled in `application-druid.yml`)
-- `LVHENG_LICENSE_SECRET` — license HMAC key
 - `HUOSHAN_API_KEY` — optional, only if the human provided it
 
 Placeholder template (no real values): `tools/deploy/secrets.env.example`.

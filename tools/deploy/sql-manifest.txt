@@ -30,10 +30,9 @@ migrate tools/sql/lv_approval.sql
 migrate tools/sql/lv_delegate.sql
 bootstrap tools/sql/lv_seal_use.sql
 migrate tools/sql/lv_client.sql
-migrate tools/sql/lv_license.sql
-migrate tools/sql/lv_license_menu.sql
 migrate tools/sql/lv_soft_delete_docno_org.sql
 migrate tools/sql/lv_menus_patch10.sql
 migrate tools/sql/lv_menus_patch11.sql
 migrate tools/sql/lv_case_ledger.sql
 migrate tools/sql/lv_deadline_assignee.sql
+migrate tools/sql/lv_license_remove.sql

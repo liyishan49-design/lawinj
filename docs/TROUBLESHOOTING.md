@@ -25,9 +25,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\deploy\windows\doctor.
 | 日志里 `Could not resolve placeholder 'LVHENG_...'` | 某个必填环境变量完全没有设置 | 删掉密钥文件里对应的空行，重新 deploy。脚本只在值为空时生成新值，不会覆盖已有值。 |
 | 磁盘满、备份文件特别小 | 升级前的 `mysqldump` 失败 | 清出至少 2GB。升级脚本在备份小于约 200KB 时会中止且不会换版本（退出码 8）。 |
 | `doctor` 警告 admin 仍是初始口令 | 库里的 admin 密码哈希还是若依初始值 | 请所里管理员登录后在界面修改。不要把新密码写进仓库。 |
-| `doctor` 警告试用 / 未导入授权 | `lv_license` 没有正式授权行 | 把厂商给的 `.lic` 在「授权」页导入。试用 30 天、3 个席位，过期后只读，数据还在。签名密钥是 `LVHENG_LICENSE_SECRET`，须与 `tools/license/keygen.py` 一致。 |
-| 授权提示签名不对 | 签发时用的密钥和服务器上的不一致 | 用服务器 `secrets.env` 里的 `LVHENG_LICENSE_SECRET` 重新签发，或把服务器密钥换成签发时那一把（改完要重启）。不要把密钥发到仓库。 |
-| 授权提示不是这台机器 | 机器码变了（换网卡、克隆虚拟机） | 用界面上的机器码重新签发，或签发 `machine` 为 `*` 的站点授权。见 `docs/licensing.md`。 |
 | 升级之后打不开，退出码 10 | 新版本健康检查失败，脚本已自动退回上一版 | 读升级日志里失败的那一段。修好后再升级。此时跑 `curl /health` 应该又是 200。 |
 | 升级退出码 11 | 自动回滚也失败了 | 停止操作。用日志里的 `/var/lib/lvheng/backups/lvheng-时间.sql` 和 `releases/时间/ruoyi-admin.jar` 手工恢复，然后再启动。 |
 | 想退回到更早的备份 | 脚本只保留最近一次升级的快照 | `rollback.sh` 只回到上一次升级。更早的 SQL 在 `backups/` 或 Windows 的 `tools/backup.ps1` 产物里，恢复会丢掉那次备份之后的数据，先跟所里确认。 |

@@ -38,7 +38,6 @@ const PAGES = [
   ['/lv/member/presence', 'views/lvheng/member/Presence.vue'],
   ['/lv/history/list', 'views/lvheng/history/List.vue'],
   ['/lv/draft', 'views/lvheng/draft/Write.vue'],
-  ['/system/license', 'views/system/license/index.vue'],
   ['/system/user', 'views/system/user/index.vue'],
   ['/system/role', 'views/system/role/index.vue'],
   ['/system/config', 'views/system/config/index.vue'],

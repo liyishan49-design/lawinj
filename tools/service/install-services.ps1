@@ -213,7 +213,6 @@ $xmlApi = Xml-Esc $apiKey
 $xmlDb = Xml-Esc $(if ($sec['LVHENG_DB_PASSWORD']) { $sec['LVHENG_DB_PASSWORD'] } else { $appPwd })
 $xmlToken = Xml-Esc $sec['LVHENG_TOKEN_SECRET']
 $xmlDruid = Xml-Esc $sec['LVHENG_DRUID_PASSWORD']
-$xmlLic = Xml-Esc $sec['LVHENG_LICENSE_SECRET']
 $jdbc = Xml-Esc (Get-LvhengJdbcUrl $mysqlPort)
 $upload = Join-Path $root 'upload'
 New-Item -ItemType Directory -Force -Path $upload | Out-Null
@@ -235,7 +234,6 @@ $appXml = @"
   <env name="LVHENG_DB_PASSWORD" value="$xmlDb"/>
   <env name="LVHENG_TOKEN_SECRET" value="$xmlToken"/>
   <env name="LVHENG_DRUID_PASSWORD" value="$xmlDruid"/>
-  <env name="LVHENG_LICENSE_SECRET" value="$xmlLic"/>
   <env name="LOG_PATH" value="$logDir"/>
   <env name="LANG" value="zh_CN.UTF-8"/>
   <logpath>$logDir</logpath>

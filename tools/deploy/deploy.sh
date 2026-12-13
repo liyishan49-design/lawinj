@@ -98,5 +98,5 @@ fi
 
 lv_write_install_json
 lv_log "DEPLOY ok version=${LV_OUT_VERSION:-} url=http://127.0.0.1:$HTTP_PORT/ health=http://127.0.0.1:$HTTP_PORT/health"
-lv_log "ASK human: only a license file if they have one, an optional public hostname, and HUOSHAN_API_KEY if they want contract AI."
+lv_log "ASK human: an optional public hostname, and HUOSHAN_API_KEY if they want contract AI."
 lv_finish 0 "deployed"

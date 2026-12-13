@@ -8,7 +8,6 @@
         <navbar @setLayout="setLayout"/>
         <tags-view v-if="needTagsView"/>
       </div>
-      <lv-license-bar />
       <app-main/>
       <settings ref="settingRef"/>
       <lv-command />

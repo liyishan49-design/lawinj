@@ -39,7 +39,7 @@ const ROUTES = [
   '/lv/approval/Config', '/lv/approval/Settings', '/lv/approval/Seal', '/lv/approval/delegate',
   '/lv/client/list', '/lv/case/list', '/lv/law/search-page', '/lv/law/check-page',
   '/lv/member/presence', '/lv/history/list', '/lv/draft',
-  '/system/license', '/system/user', '/system/role', '/system/config', '/system/menu', '/system/dept'
+  '/system/user', '/system/role', '/system/config', '/system/menu', '/system/dept'
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

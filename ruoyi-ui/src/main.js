@@ -10,7 +10,6 @@ import '@/assets/styles/ruoyi.scss' // ruoyi css
 import '@/lvheng/theme.scss' // 律衡 LawDesk 主题（色板 / Element 覆写 / 布局壳）
 import '@/lvheng/workbench/style.scss' // 统一工作台壳子：窄导航 + 高密度列表密度层
 import LvSkeleton from '@/components/LvSkeleton' // 律衡 LawDesk 主题（色板 / Element 覆写 / 布局壳）
-import LvLicenseBar from '@/components/LvLicenseBar' // 律衡 LawDesk 授权提醒横幅
 import App from './App'
 import store from './store'
 import router from './router'
@@ -83,7 +82,6 @@ Vue.config.productionTip = false
 
 // 全局骨架屏组件：任何页面直接写 <lv-skeleton type="table" :rows="8" />
 Vue.component('LvSkeleton', LvSkeleton)
-Vue.component('LvLicenseBar', LvLicenseBar)
 
 new Vue({
   el: '#app',

@@ -51,10 +51,6 @@ public class SysLoginService
     @Autowired
     private ISysConfigService configService;
 
-    /** 业务侧登录准入（席位等）。没有实现时不拦截。 */
-    @Autowired(required = false)
-    private LoginAdmission loginAdmission;
-
     /**
      * 登录验证
      * 
@@ -97,18 +93,6 @@ public class SysLoginService
             AuthenticationContextHolder.clearContext();
         }
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
-        if (loginAdmission != null)
-        {
-            try
-            {
-                loginAdmission.assertAdmitted(loginUser);
-            }
-            catch (ServiceException ex)
-            {
-                AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, ex.getMessage()));
-                throw ex;
-            }
-        }
         AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success")));
         recordLoginInfo(loginUser.getUserId());
         // 生成token
