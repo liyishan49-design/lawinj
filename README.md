@@ -98,7 +98,7 @@ LawinJ = Law in Jiang.
 
 LawinJ is a self-hosted workbench for law firms: contract review, statute lookup and verification, legal document templates, and case management. It is built on RuoYi-Vue. Data stays on the firm's own server.
 
-Screenshots are not in the tree yet. The Chinese section above is the full guide. Short version: install with `tools/deploy/deploy.sh` (Linux) or `tools/deploy/windows/deploy.ps1` (Windows), put secrets in the environment file from `tools/deploy/secrets.env.example`, and change the administrator password before anyone else can use the system. A source install that loads the upstream seed database starts with user `admin` and the public RuoYi bootstrap password `admin123`; the application blocks every other feature until that password is changed. Set `LVHENG_TOKEN_SECRET` to at least 32 characters or the backend will refuse to start.
+The Chinese section above is the full guide. Short version: install with `tools/deploy/deploy.sh` (Linux) or `tools/deploy/windows/deploy.ps1` (Windows), put secrets in the environment file from `tools/deploy/secrets.env.example`, and change the administrator password before anyone else can use the system. A source install that loads the upstream seed database starts with user `admin` and the public RuoYi bootstrap password `admin123`; the application blocks every other feature until that password is changed. Set `LVHENG_TOKEN_SECRET` to at least 32 characters or the backend will refuse to start.
 
 License: GNU AGPL-3.0 (`LICENSE`). LawinJ is free and open source. The RuoYi-Vue portions remain MIT (`ruoyi/LICENSE`). See `THIRD_PARTY_LICENSES.md` before you ship MySQL, Redis, or the Windows client.
 
