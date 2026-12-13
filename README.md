@@ -14,13 +14,11 @@ LawinJ 是给律师事务所自托管的合同与法务工作台，基于 [RuoYi
 
 ## 界面
 
-截图待补充。公开仓库准备好后，把图片放在 `docs/screenshots/`，并在这里补上：
+![登录页](docs/screenshots/login.png)
 
-- 登录页
-- 工作台首页
-- 合同审查
-- 法条核对
-- 案件台账
+![工作台首页](docs/screenshots/dashboard.png)
+
+![功能菜单](docs/screenshots/menu.png)
 
 ## 快速开始
 
